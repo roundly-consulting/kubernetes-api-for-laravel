@@ -1,0 +1,571 @@
+[
+    {
+        "yaml": "---\na: 1",
+        "parsed": {
+            "a": 1
+        }
+    },
+    {
+        "yaml": "%YAML 1.2\na: 1",
+        "parsed": {
+            "a": 1
+        }
+    },
+    {
+        "yaml": "%YAML 1.2\n---\na: 1",
+        "parsed": {
+            "a": 1
+        }
+    },
+    {
+        "yaml": "a: 1\n...",
+        "parsed": {
+            "a": 1
+        }
+    },
+    {
+        "yaml": "a: 1\n...\nb: 2",
+        "error_line": 2
+    },
+    {
+        "yaml": "a: 1\n---\nb: 2",
+        "error_line": 2
+    },
+    {
+        "yaml": "a: 1\n%x",
+        "error_line": 2
+    },
+    {
+        "yaml": "# only a comment\n",
+        "parsed": null
+    },
+    {
+        "yaml": "",
+        "parsed": null
+    },
+    {
+        "yaml": "a: ~\nb: null\nc: NULL\nd: ''\ne: \"\"\nf:",
+        "parsed": {
+            "a": null,
+            "b": null,
+            "c": null,
+            "d": "",
+            "e": "",
+            "f": null
+        }
+    },
+    {
+        "yaml": "a: true\nb: FALSE\nc: on\nd: yes\ne: no",
+        "parsed": {
+            "a": true,
+            "b": false,
+            "c": "on",
+            "d": "yes",
+            "e": "no"
+        }
+    },
+    {
+        "yaml": "a: 12\nb: +12\nc: -7\nd: 1_000\ne: 0123\nf: -0\ng: 0\nh: 9223372036854775808",
+        "parsed": {
+            "a": 12,
+            "b": 12,
+            "c": -7,
+            "d": 1000,
+            "e": "0123",
+            "f": "-0",
+            "g": 0,
+            "h": "9223372036854775808"
+        }
+    },
+    {
+        "yaml": "a: 0x1A\nb: 0o17\nc: -0o17\nd: 0b101\ne: -0x1A\nf: 0x_1F",
+        "parsed": {
+            "a": 26,
+            "b": 15,
+            "c": -15,
+            "d": "0b101",
+            "e": "-0x1A",
+            "f": 31
+        }
+    },
+    {
+        "yaml": "a: 1.5\nb: -.5\nc: 1e3\nd: 1.5e-2\ne: 0.\nf: 1.0\ng: 1_0.5",
+        "parsed": {
+            "a": 1.5,
+            "b": -0.5,
+            "c": 1000,
+            "d": 0.015,
+            "e": 0,
+            "f": 1,
+            "g": 10.5
+        }
+    },
+    {
+        "yaml": "a: .inf\nb: -.Inf\nc: .NaN\nd: +.inf",
+        "parsed": {
+            "a": "INF",
+            "b": "-INF",
+            "c": "NAN",
+            "d": "+.inf"
+        }
+    },
+    {
+        "yaml": "a: 2001-12-14\nb: 2001-12-14t21:59:43.10-05:00\nc: 2001-12-14 21:59:43\nd: 2001-12-14T21:59:43Z\ne: 12:30\nf: 2001-02-30",
+        "parsed": {
+            "a": 1008288000,
+            "b": 1008385183.1,
+            "c": 1008367183,
+            "d": 1008367183,
+            "e": "12:30",
+            "f": 983491200
+        }
+    },
+    {
+        "yaml": "a: https://x:1\nb: a#b\nc: x # comment\nd: a: b",
+        "error_line": 4
+    },
+    {
+        "yaml": "a: one\n  two\nb: x",
+        "parsed": {
+            "a": "one two",
+            "b": "x"
+        }
+    },
+    {
+        "yaml": "a: \"\\0\\a\\b\\t\\n\\v\\f\\r\\e\\ \\\"\\/\\\\\\N\\_\\L\\P\\x41\\u00e9\\U0001F600\"",
+        "parsed": {
+            "a": "\u0000\u0007\b\t\n\u000b\f\r\u001b \"/\\ \u2028\u2029Aé😀"
+        }
+    },
+    {
+        "yaml": "a: \"\\q\"",
+        "error_line": 1
+    },
+    {
+        "yaml": "a: 'it''s'\nb: \"say \\\"hi\\\"\"",
+        "parsed": {
+            "a": "it's",
+            "b": "say \"hi\""
+        }
+    },
+    {
+        "yaml": "a: \"one\n  two\"",
+        "parsed": {
+            "a": "one two"
+        }
+    },
+    {
+        "yaml": "a: \"one\n\n  two\"",
+        "parsed": {
+            "a": "one\ntwo"
+        }
+    },
+    {
+        "yaml": "a: \"one\\\n  two\"",
+        "parsed": {
+            "a": "onetwo"
+        }
+    },
+    {
+        "yaml": "a: 'x\n  y\n  z'",
+        "parsed": {
+            "a": "x y z"
+        }
+    },
+    {
+        "yaml": "a: \"unterminated\nb: c",
+        "error_line": 2
+    },
+    {
+        "yaml": "a: \"x\" y",
+        "error_line": 1
+    },
+    {
+        "yaml": "a: |\n  one\n  two\n\nb: x",
+        "parsed": {
+            "a": "one\ntwo\n",
+            "b": "x"
+        }
+    },
+    {
+        "yaml": "a: |-\n  one\n",
+        "parsed": {
+            "a": "one"
+        }
+    },
+    {
+        "yaml": "a: |+\n  one\n\n",
+        "parsed": {
+            "a": "one\n\n"
+        }
+    },
+    {
+        "yaml": "a: >\n  one\n  two\n\n  three\n",
+        "parsed": {
+            "a": "one two\nthree\n"
+        }
+    },
+    {
+        "yaml": "a: >-\n  one\n  two\n",
+        "parsed": {
+            "a": "one two"
+        }
+    },
+    {
+        "yaml": "a: |\n  one\n   two\n  three\n",
+        "parsed": {
+            "a": "one\n two\nthree\n"
+        }
+    },
+    {
+        "yaml": "a: |2\n   x\n",
+        "parsed": {
+            "a": " x\n"
+        }
+    },
+    {
+        "yaml": "a: |x\n  y",
+        "error_line": 2
+    },
+    {
+        "yaml": "a: |x",
+        "error_line": 1
+    },
+    {
+        "yaml": "a: {b: c, d: [1, 2], e: }",
+        "parsed": {
+            "a": {
+                "b": "c",
+                "d": [
+                    1,
+                    2
+                ],
+                "e": null
+            }
+        }
+    },
+    {
+        "yaml": "a: {b, c: d}",
+        "error_line": 1
+    },
+    {
+        "yaml": "a: {b: c d}",
+        "parsed": {
+            "a": {
+                "b": "c d"
+            }
+        }
+    },
+    {
+        "yaml": "a: [1, {b: c}, [2]]",
+        "parsed": {
+            "a": [
+                1,
+                {
+                    "b": "c"
+                },
+                [
+                    2
+                ]
+            ]
+        }
+    },
+    {
+        "yaml": "a: {b: [}",
+        "error_line": 1
+    },
+    {
+        "yaml": "a: [a, b",
+        "error_line": 1
+    },
+    {
+        "yaml": "a: {'b': \"c\", d: 'e''f'}",
+        "parsed": {
+            "a": {
+                "b": "c",
+                "d": "e'f"
+            }
+        }
+    },
+    {
+        "yaml": "a: [ ]",
+        "parsed": {
+            "a": []
+        }
+    },
+    {
+        "yaml": "a: [x]  y",
+        "error_line": 1
+    },
+    {
+        "yaml": "a: {b: \"c, d\"}",
+        "parsed": {
+            "a": {
+                "b": "c, d"
+            }
+        }
+    },
+    {
+        "yaml": "a: {b: c,}",
+        "parsed": {
+            "a": {
+                "b": "c"
+            }
+        }
+    },
+    {
+        "yaml": "a: [1, 2,]",
+        "parsed": {
+            "a": [
+                1,
+                2
+            ]
+        }
+    },
+    {
+        "yaml": "a: {? b}",
+        "error_line": 1
+    },
+    {
+        "yaml": "a: [x: y]",
+        "parsed": {
+            "a": [
+                {
+                    "x": "y"
+                }
+            ]
+        }
+    },
+    {
+        "yaml": "a: [x: y: z]",
+        "parsed": {
+            "a": [
+                {
+                    "x": "y: z"
+                }
+            ]
+        }
+    },
+    {
+        "yaml": "a: [x\n  , y]",
+        "parsed": {
+            "a": [
+                "x",
+                "y"
+            ]
+        }
+    },
+    {
+        "yaml": "a: {b: c\n  , d: e}",
+        "parsed": {
+            "a": {
+                "b": "c",
+                "d": "e"
+            }
+        }
+    },
+    {
+        "yaml": "- a\n- b: c\n  d: e\n-\n  - f",
+        "parsed": [
+            "a",
+            {
+                "b": "c",
+                "d": "e"
+            },
+            [
+                "f"
+            ]
+        ]
+    },
+    {
+        "yaml": "a:\n  - b\n  - c\nd: e",
+        "parsed": {
+            "a": [
+                "b",
+                "c"
+            ],
+            "d": "e"
+        }
+    },
+    {
+        "yaml": "a:\n- b\n- c",
+        "parsed": {
+            "a": [
+                "b",
+                "c"
+            ]
+        }
+    },
+    {
+        "yaml": "a: 1\na: 2",
+        "error_line": 2
+    },
+    {
+        "yaml": "a:\n\tb: 1",
+        "error_line": 2
+    },
+    {
+        "yaml": "a: 1\n  b: 2",
+        "error_line": 2
+    },
+    {
+        "yaml": "a: &x\n  b: c\nd: *x",
+        "parsed": {
+            "a": {
+                "b": "c"
+            },
+            "d": {
+                "b": "c"
+            }
+        }
+    },
+    {
+        "yaml": "a: &x 1\nb: *x",
+        "parsed": {
+            "a": 1,
+            "b": 1
+        }
+    },
+    {
+        "yaml": "a: &x {b: c}\nd:\n  <<: *x\n  e: f",
+        "parsed": {
+            "a": {
+                "b": "c"
+            },
+            "d": {
+                "b": "c",
+                "e": "f"
+            }
+        }
+    },
+    {
+        "yaml": "x: &x {a: 1}\ny: &y {b: 2}\nz:\n  <<: [*x, *y]\n  c: 3",
+        "parsed": {
+            "x": {
+                "a": 1
+            },
+            "y": {
+                "b": 2
+            },
+            "z": {
+                "a": 1,
+                "b": 2,
+                "c": 3
+            }
+        }
+    },
+    {
+        "yaml": "x: &x {a: 1, b: 1}\nz:\n  a: 2\n  <<: *x",
+        "parsed": {
+            "x": {
+                "a": 1,
+                "b": 1
+            },
+            "z": {
+                "a": 2,
+                "b": 1
+            }
+        }
+    },
+    {
+        "yaml": "a: *nope",
+        "error_line": 1
+    },
+    {
+        "yaml": "a: [&y 1, *y]",
+        "parsed": {
+            "a": [
+                1,
+                1
+            ]
+        }
+    },
+    {
+        "yaml": "- &z q\n- *z",
+        "parsed": [
+            "q",
+            "q"
+        ]
+    },
+    {
+        "yaml": "a: {<<: {b: c}, d: e}",
+        "parsed": {
+            "a": {
+                "b": "c",
+                "d": "e"
+            }
+        }
+    },
+    {
+        "yaml": "<<: {b: c}\nd: e",
+        "parsed": {
+            "b": "c",
+            "d": "e"
+        }
+    },
+    {
+        "yaml": "a: |\n  x\nb: [*x]",
+        "error_line": 3
+    },
+    {
+        "yaml": "a: {b: &x c}\nd: *x",
+        "parsed": {
+            "a": {
+                "b": "c"
+            },
+            "d": "c"
+        }
+    },
+    {
+        "yaml": "a: &x\n- 1\n- 2\nb: *x",
+        "parsed": {
+            "a": [
+                1,
+                2
+            ],
+            "b": [
+                1,
+                2
+            ]
+        }
+    },
+    {
+        "yaml": "a: !!str 1\nb: !!str\nc: ! x",
+        "parsed": {
+            "a": "1",
+            "b": "",
+            "c": "x"
+        }
+    },
+    {
+        "yaml": "a: !!binary aGk=",
+        "parsed": {
+            "a": "hi"
+        }
+    },
+    {
+        "yaml": "a: !!int '7'\nb: !!float 1\nc: !!bool true\nd: !!null\ne: !!int 0x1A",
+        "parsed": {
+            "a": 7,
+            "b": 1,
+            "c": true,
+            "d": null,
+            "e": 26
+        }
+    },
+    {
+        "yaml": "a: !custom x",
+        "error_line": 1
+    },
+    {
+        "yaml": "a: !php/const PHP_EOL\nb: !php/object x",
+        "parsed": {
+            "a": null,
+            "b": null
+        }
+    },
+    {
+        "yaml": "a: !!int x",
+        "error_line": 1
+    }
+]

@@ -47,13 +47,16 @@ use RoundlyConsulting\KubernetesApi\Support\PathSegment;
 use RoundlyConsulting\KubernetesApi\Testing\ApiPath;
 use RoundlyConsulting\KubernetesApi\WebSocket\ExecStreamParser;
 use RoundlyConsulting\KubernetesApi\WebSocket\WebSocketFrame;
+use Symfony\Component\Yaml\Exception\ParseException;
+use Symfony\Component\Yaml\Yaml;
 
 /*
  * The contract fixtures the Rust twin (kubernetes-api-for-rust-laravel) copies byte-identical:
  * what goes on the wire for every operation (method, path, query string, headers, body bytes),
  * the JSON every builder produces, how answers are parsed (lists, scale, version, token
  * requests, watch lines, exec status, WebSocket frames, the typed getters), every exception
- * message, the path / selector / naming rules, and how kubeconfig files resolve. Run with
+ * message, the path / selector / naming rules, how kubeconfig files resolve, and the YAML a
+ * kubeconfig may use. Run with
  * KUBERNETES_WRITE_CONTRACT=1 to rewrite them.
  */
 
@@ -1076,3 +1079,120 @@ it('pins how kubeconfig files resolve', function (): void {
 
     kubernetesContract('kubeconfig.json', $out);
 })->skip(fn (): bool => DIRECTORY_SEPARATOR !== '/', 'paths are POSIX');
+
+/** Symfony's answer as JSON can carry it: non-finite floats become 'INF' / '-INF' / 'NAN'. */
+function contractYaml(mixed $value): mixed
+{
+    if (is_array($value)) {
+        return array_map(contractYaml(...), $value);
+    }
+
+    if (is_float($value) && ! is_finite($value)) {
+        return is_nan($value) ? 'NAN' : ($value > 0 ? 'INF' : '-INF');
+    }
+
+    return $value;
+}
+
+it('pins the YAML a kubeconfig may use', function (): void {
+    $cases = [
+        // documents and directives
+        "---\na: 1",
+        "%YAML 1.2\na: 1",
+        "%YAML 1.2\n---\na: 1",
+        "a: 1\n...",
+        "a: 1\n...\nb: 2",
+        "a: 1\n---\nb: 2",
+        "a: 1\n%x",
+        "# only a comment\n",
+        '',
+        // plain scalars
+        "a: ~\nb: null\nc: NULL\nd: ''\ne: \"\"\nf:",
+        "a: true\nb: FALSE\nc: on\nd: yes\ne: no",
+        "a: 12\nb: +12\nc: -7\nd: 1_000\ne: 0123\nf: -0\ng: 0\nh: 9223372036854775808",
+        "a: 0x1A\nb: 0o17\nc: -0o17\nd: 0b101\ne: -0x1A\nf: 0x_1F",
+        "a: 1.5\nb: -.5\nc: 1e3\nd: 1.5e-2\ne: 0.\nf: 1.0\ng: 1_0.5",
+        "a: .inf\nb: -.Inf\nc: .NaN\nd: +.inf",
+        "a: 2001-12-14\nb: 2001-12-14t21:59:43.10-05:00\nc: 2001-12-14 21:59:43\nd: 2001-12-14T21:59:43Z\ne: 12:30\nf: 2001-02-30",
+        "a: https://x:1\nb: a#b\nc: x # comment\nd: a: b",
+        "a: one\n  two\nb: x",
+        // quoted scalars
+        'a: "\\0\\a\\b\\t\\n\\v\\f\\r\\e\\ \\"\\/\\\\\\N\\_\\L\\P\\x41\\u00e9\\U0001F600"',
+        'a: "\\q"',
+        "a: 'it''s'\nb: \"say \\\"hi\\\"\"",
+        "a: \"one\n  two\"",
+        "a: \"one\n\n  two\"",
+        "a: \"one\\\n  two\"",
+        "a: 'x\n  y\n  z'",
+        "a: \"unterminated\nb: c",
+        'a: "x" y',
+        // block scalars
+        "a: |\n  one\n  two\n\nb: x",
+        "a: |-\n  one\n",
+        "a: |+\n  one\n\n",
+        "a: >\n  one\n  two\n\n  three\n",
+        "a: >-\n  one\n  two\n",
+        "a: |\n  one\n   two\n  three\n",
+        "a: |2\n   x\n",
+        "a: |x\n  y",
+        'a: |x',
+        // flow collections
+        'a: {b: c, d: [1, 2], e: }',
+        'a: {b, c: d}',
+        'a: {b: c d}',
+        'a: [1, {b: c}, [2]]',
+        'a: {b: [}',
+        'a: [a, b',
+        "a: {'b': \"c\", d: 'e''f'}",
+        'a: [ ]',
+        'a: [x]  y',
+        'a: {b: "c, d"}',
+        'a: {b: c,}',
+        'a: [1, 2,]',
+        'a: {? b}',
+        'a: [x: y]',
+        'a: [x: y: z]',
+        "a: [x\n  , y]",
+        "a: {b: c\n  , d: e}",
+        // block collections
+        "- a\n- b: c\n  d: e\n-\n  - f",
+        "a:\n  - b\n  - c\nd: e",
+        "a:\n- b\n- c",
+        "a: 1\na: 2",
+        "a:\n\tb: 1",
+        "a: 1\n  b: 2",
+        // anchors, aliases and merge keys
+        "a: &x\n  b: c\nd: *x",
+        "a: &x 1\nb: *x",
+        "a: &x {b: c}\nd:\n  <<: *x\n  e: f",
+        "x: &x {a: 1}\ny: &y {b: 2}\nz:\n  <<: [*x, *y]\n  c: 3",
+        "x: &x {a: 1, b: 1}\nz:\n  a: 2\n  <<: *x",
+        'a: *nope',
+        'a: [&y 1, *y]',
+        "- &z q\n- *z",
+        'a: {<<: {b: c}, d: e}',
+        "<<: {b: c}\nd: e",
+        "a: |\n  x\nb: [*x]",
+        "a: {b: &x c}\nd: *x",
+        "a: &x\n- 1\n- 2\nb: *x",
+        // tags
+        "a: !!str 1\nb: !!str\nc: ! x",
+        'a: !!binary aGk=',
+        "a: !!int '7'\nb: !!float 1\nc: !!bool true\nd: !!null\ne: !!int 0x1A",
+        'a: !custom x',
+        "a: !php/const PHP_EOL\nb: !php/object x",
+        'a: !!int x',
+    ];
+
+    $out = [];
+
+    foreach ($cases as $yaml) {
+        try {
+            $out[] = ['yaml' => $yaml, 'parsed' => contractYaml(Yaml::parse($yaml))];
+        } catch (ParseException $e) {
+            $out[] = ['yaml' => $yaml, 'error_line' => $e->getParsedLine()];
+        }
+    }
+
+    kubernetesContract('yaml.json', $out);
+});
