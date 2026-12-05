@@ -93,7 +93,7 @@ final class ResourceRegistry
             throw InvalidResourceException::notAResource($resource);
         }
 
-        if (preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $name) !== 1 || self::shadowedByClusterMethod($name)) {
+        if (preg_match('/^[A-Za-z_][A-Za-z0-9_]*\z/', $name) !== 1 || self::shadowedByClusterMethod($name)) {
             throw InvalidResourceException::unusableName($name);
         }
 

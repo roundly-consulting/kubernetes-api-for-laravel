@@ -5,9 +5,12 @@ declare(strict_types=1);
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use RoundlyConsulting\KubernetesApi\Exceptions\InvalidResourceException;
+use RoundlyConsulting\KubernetesApi\Exceptions\KubernetesException;
 use RoundlyConsulting\KubernetesApi\Facades\Kubernetes;
 use RoundlyConsulting\KubernetesApi\Resources\Deployment;
 use RoundlyConsulting\KubernetesApi\Resources\Pod;
+use RoundlyConsulting\KubernetesApi\Support\PathSegment;
+use RoundlyConsulting\KubernetesApi\Support\ResourceRegistry;
 use RoundlyConsulting\KubernetesApi\Tests\Fixtures\LocalServer;
 
 /*
@@ -132,4 +135,32 @@ it('keeps a scoped request in its namespace on the wire', function (): void {
     } finally {
         $server->stop();
     }
+});
+
+it('refuses a trailing newline in every validated segment', function (string $method, string $value): void {
+    expect(fn () => PathSegment::$method($value))
+        ->toThrow(InvalidResourceException::class);
+})->with([
+    'namespace' => ['namespace', "prod\n"],
+    'plural' => ['plural', "pods\n"],
+    'apiVersion' => ['apiVersion', "apps/v1\n"],
+]);
+
+it('refuses a resource name with a trailing newline', function (): void {
+    ResourceRegistry::register("pods\n", Pod::class);
+})->throws(InvalidResourceException::class);
+
+it('keeps a status reason with a trailing newline out of the message', function (): void {
+    Http::fake(['*' => Http::response(['kind' => 'Status', 'reason' => "NotFound\n", 'message' => 'gone'], 404)]);
+
+    try {
+        Kubernetes::url('https://k8s.example')->withToken('t')->pods()->setName('api')->get();
+    } catch (KubernetesException $e) {
+        expect($e->getMessage())->not->toContain("\n")
+            ->and($e->reason())->toBeNull();
+
+        return;
+    }
+
+    throw new LogicException('no exception');
 });

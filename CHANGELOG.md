@@ -12,6 +12,8 @@ All notable changes to `kubernetes-api-for-laravel` are documented in this file.
 - A namespace scope can no longer be bypassed by call order: binding a resource that already
   lists across all namespaces, or whose namespaced kind was made cluster-wide, to a scoped cluster
   throws `NamespaceScopeException` (it listed every namespace before).
+- Path segments, resource names and Status reasons are anchored with `\z`: a trailing newline
+  (`"prod\n"`) no longer passes validation or reaches an exception message.
 
 ## 2.0.0 - 2026-11-07
 

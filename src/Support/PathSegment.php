@@ -51,7 +51,7 @@ final class PathSegment
      */
     public static function namespace(string $namespace): string
     {
-        if (strlen($namespace) > 63 || preg_match('/^'.self::DNS_LABEL.'$/', $namespace) !== 1) {
+        if (strlen($namespace) > 63 || preg_match('/^'.self::DNS_LABEL.'\z/', $namespace) !== 1) {
             throw InvalidResourceException::invalidSegment('namespace', $namespace);
         }
 
@@ -65,7 +65,7 @@ final class PathSegment
      */
     public static function plural(string $plural): string
     {
-        if (strlen($plural) > 63 || preg_match('/^'.self::DNS_LABEL.'$/', $plural) !== 1) {
+        if (strlen($plural) > 63 || preg_match('/^'.self::DNS_LABEL.'\z/', $plural) !== 1) {
             throw InvalidResourceException::invalidSegment('resource plural', $plural);
         }
 
@@ -81,7 +81,7 @@ final class PathSegment
     {
         $label = self::DNS_LABEL;
 
-        if (strlen($apiVersion) > 317 || preg_match("/^(?:{$label}(?:\\.{$label})*\\/)?{$label}$/", $apiVersion) !== 1) {
+        if (strlen($apiVersion) > 317 || preg_match("/^(?:{$label}(?:\\.{$label})*\\/)?{$label}\\z/", $apiVersion) !== 1) {
             throw InvalidResourceException::invalidSegment('apiVersion', $apiVersion);
         }
 

@@ -137,7 +137,7 @@ class KubernetesException extends RequestException
     {
         $reason = $response->json('reason');
 
-        return is_string($reason) && preg_match('/^[A-Za-z][A-Za-z0-9]{0,63}$/', $reason) === 1 ? $reason : null;
+        return is_string($reason) && preg_match('/^[A-Za-z][A-Za-z0-9]{0,63}\z/', $reason) === 1 ? $reason : null;
     }
 
     private static function messageOf(Response $response): ?string
@@ -158,8 +158,8 @@ class KubernetesException extends RequestException
         $scheme = strtolower($uri->getScheme());
         $host = $uri->getHost();
 
-        if (preg_match('/^[a-z][a-z0-9+.-]*$/', $scheme) !== 1
-            || preg_match('/^(?:[a-z0-9.-]+|\[[0-9a-f:.]+\])$/i', $host) !== 1) {
+        if (preg_match('/^[a-z][a-z0-9+.-]*\z/', $scheme) !== 1
+            || preg_match('/^(?:[a-z0-9.-]+|\[[0-9a-f:.]+\])\z/i', $host) !== 1) {
             return 'an unparseable location';
         }
 
