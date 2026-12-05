@@ -213,6 +213,11 @@ final class ExecConnection
                         break;
                     case WebSocketFrame::OPCODE_CONTINUATION:
                         $message = ($message ?? '').$frame['payload'];
+
+                        if ($parser->collected() + strlen($message) > $parser->limit) {
+                            throw WebSocketException::outputTooLarge($parser->limit);
+                        }
+
                         break;
                 }
 
@@ -229,6 +234,11 @@ final class ExecConnection
             }
 
             $buffer .= $chunk;
+
+            // A frame still arriving can't be larger than the output may grow (+ its header).
+            if (strlen($buffer) > $parser->limit - $parser->collected() + 14) {
+                throw WebSocketException::outputTooLarge($parser->limit);
+            }
         }
     }
 }

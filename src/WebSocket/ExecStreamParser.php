@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace RoundlyConsulting\KubernetesApi\WebSocket;
 
 use RoundlyConsulting\KubernetesApi\DataTransferObjects\ExecResult;
+use RoundlyConsulting\KubernetesApi\Exceptions\WebSocketException;
 
 /**
  * Demultiplexes the Kubernetes `v4.channel.k8s.io` exec stream. Each message
@@ -20,6 +21,12 @@ final class ExecStreamParser
 
     public const CHANNEL_ERROR = 3;
 
+    /**
+     * The most output one exec session may collect (stdout, stderr and the status
+     * together): 256 MiB, so a chatty command or a hostile apiserver can't exhaust memory.
+     */
+    public const MAX_OUTPUT_BYTES = 256 * 1024 * 1024;
+
     private string $stdout = '';
 
     private string $stderr = '';
@@ -28,8 +35,12 @@ final class ExecStreamParser
 
     private bool $statusReceived = false;
 
+    public function __construct(public readonly int $limit = self::MAX_OUTPUT_BYTES) {}
+
     /**
      * Feed one demultiplexed message (channel byte + payload) into the parser.
+     *
+     * @throws WebSocketException when the output would grow past the limit
      */
     public function feed(string $message): void
     {
@@ -40,12 +51,25 @@ final class ExecStreamParser
         $channel = ord($message[0]);
         $payload = substr($message, 1);
 
+        if (in_array($channel, [self::CHANNEL_STDOUT, self::CHANNEL_STDERR, self::CHANNEL_ERROR], true)
+            && $this->collected() + strlen($payload) > $this->limit) {
+            throw WebSocketException::outputTooLarge($this->limit);
+        }
+
         match ($channel) {
             self::CHANNEL_STDOUT => $this->stdout .= $payload,
             self::CHANNEL_STDERR => $this->stderr .= $payload,
             self::CHANNEL_ERROR => $this->status($payload),
             default => null,
         };
+    }
+
+    /**
+     * Bytes collected so far, on every channel together.
+     */
+    public function collected(): int
+    {
+        return strlen($this->stdout) + strlen($this->stderr) + strlen($this->error);
     }
 
     private function status(string $payload): void

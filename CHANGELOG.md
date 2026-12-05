@@ -15,6 +15,9 @@ All notable changes to `kubernetes-api-for-laravel` are documented in this file.
 - Path segments, resource names and Status reasons are anchored with `\z`: a trailing newline
   (`"prod\n"`) no longer passes validation or reaches an exception message.
 - An empty merge, strategic-merge or apply patch is sent as `{}`, not the JSON array `[]`.
+- Exec output is bounded in total (256 MiB across stdout, stderr and the status; `new
+  ExecStreamParser(limit:)`): past it `WebSocketException::outputTooLarge` is thrown instead of
+  memory running out.
 
 ## 2.0.0 - 2026-11-07
 

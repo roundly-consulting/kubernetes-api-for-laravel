@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use RoundlyConsulting\KubernetesApi\Exceptions\WebSocketException;
 use RoundlyConsulting\KubernetesApi\WebSocket\ExecStreamParser;
 
 it('demultiplexes stdout and stderr channels', function () {
@@ -81,4 +82,15 @@ it('defaults to exit code 1 for a failure without an explicit code', function ()
     $parser->feed(chr(ExecStreamParser::CHANNEL_ERROR).json_encode(['status' => 'Failure']));
 
     expect($parser->exitCode())->toBe(1);
+});
+
+it('bounds the output in all, not only per message', function () {
+    $parser = new ExecStreamParser(limit: 1024);
+    $parser->feed(chr(ExecStreamParser::CHANNEL_STDOUT).str_repeat('x', 400));
+    $parser->feed(chr(ExecStreamParser::CHANNEL_STDERR).str_repeat('y', 400));
+
+    expect(fn () => $parser->feed(chr(ExecStreamParser::CHANNEL_STDOUT).str_repeat('x', 400)))
+        ->toThrow(WebSocketException::class, 'The exec output exceeded 1024 bytes.')
+        ->and(strlen($parser->result()->stdout))->toBe(400)
+        ->and((new ExecStreamParser)->limit)->toBe(ExecStreamParser::MAX_OUTPUT_BYTES);
 });
