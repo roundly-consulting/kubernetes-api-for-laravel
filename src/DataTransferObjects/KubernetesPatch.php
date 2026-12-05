@@ -63,9 +63,18 @@ final readonly class KubernetesPatch
         return $this->force && $this->type === PatchType::Apply;
     }
 
-    /** @throws JsonException */
+    /**
+     * An empty body is `{}` for the map strategies (merge, strategic merge, apply): PHP's
+     * `[]` would reach the apiserver as a JSON array. A JSON patch stays a list.
+     *
+     * @throws JsonException
+     */
     public function encode(): string
     {
+        if ($this->body === [] && $this->type !== PatchType::Json) {
+            return '{}';
+        }
+
         return json_encode($this->body, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
     }
 }

@@ -59,3 +59,10 @@ it('maps a Scale payload and tolerates missing fields', function () {
         ->and(Scale::fromResponse(['metadata' => ['name' => 'web'], 'spec' => ['replicas' => '3'], 'status' => ['replicas' => 2]]))
         ->toEqual(new Scale(name: 'web', namespace: null, replicas: 3, currentReplicas: 2));
 });
+
+it('encodes an empty map patch as an object, and an empty json patch as a list', function () {
+    expect(KubernetesPatch::merge([])->encode())->toBe('{}')
+        ->and(KubernetesPatch::strategicMerge([])->encode())->toBe('{}')
+        ->and(KubernetesPatch::apply([])->encode())->toBe('{}')
+        ->and(KubernetesPatch::json([])->encode())->toBe('[]');
+});

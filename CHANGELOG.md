@@ -14,6 +14,7 @@ All notable changes to `kubernetes-api-for-laravel` are documented in this file.
   throws `NamespaceScopeException` (it listed every namespace before).
 - Path segments, resource names and Status reasons are anchored with `\z`: a trailing newline
   (`"prod\n"`) no longer passes validation or reaches an exception message.
+- An empty merge, strategic-merge or apply patch is sent as `{}`, not the JSON array `[]`.
 
 ## 2.0.0 - 2026-11-07
 
