@@ -567,5 +567,155 @@
     {
         "yaml": "a: !!int x",
         "error_line": 1
+    },
+    {
+        "yaml": "- |\n  x\n- y",
+        "parsed": [
+            "x\n",
+            "y"
+        ]
+    },
+    {
+        "yaml": "a:\n- |\n  x\n  z\n- >-\n  q\n  r",
+        "parsed": {
+            "a": [
+                "x\nz\n",
+                "q r"
+            ]
+        }
+    },
+    {
+        "yaml": "- &a\n  b: c\n- *a",
+        "parsed": [
+            {
+                "b": "c"
+            },
+            {
+                "b": "c"
+            }
+        ]
+    },
+    {
+        "yaml": "- !!str 1",
+        "parsed": [
+            "1"
+        ]
+    },
+    {
+        "yaml": "a: !!str |\n  x",
+        "parsed": {
+            "a": "x"
+        }
+    },
+    {
+        "yaml": "- \"multi\n  line\"",
+        "parsed": [
+            "multi line"
+        ]
+    },
+    {
+        "yaml": "--- a: 1",
+        "error_line": 1
+    },
+    {
+        "yaml": "&root\na: 1",
+        "parsed": {
+            "a": 1
+        }
+    },
+    {
+        "yaml": "a: 'x' # c\nb: \"y\" # d",
+        "parsed": {
+            "a": "x",
+            "b": "y"
+        }
+    },
+    {
+        "yaml": "a: !!str |\n  x\n  y\n",
+        "parsed": {
+            "a": "x\ny\n"
+        }
+    },
+    {
+        "yaml": "a: !!int |\n  7\n",
+        "parsed": {
+            "a": 7
+        }
+    },
+    {
+        "yaml": "a: !!binary |\n  aGk=\n",
+        "parsed": {
+            "a": "hi"
+        }
+    },
+    {
+        "yaml": "a: !!str >-\n  x\n  y\nb: 1",
+        "parsed": {
+            "a": "x y",
+            "b": 1
+        }
+    },
+    {
+        "yaml": "a: ! |\n  x\n",
+        "error_line": 2
+    },
+    {
+        "yaml": "a: !custom |\n  x\n",
+        "error_line": 1
+    },
+    {
+        "yaml": "a: |\n  x",
+        "parsed": {
+            "a": "x"
+        }
+    },
+    {
+        "yaml": "a: |\n  x\nb: 1",
+        "parsed": {
+            "a": "x\n",
+            "b": 1
+        }
+    },
+    {
+        "yaml": "a: |+\n  x",
+        "parsed": {
+            "a": "x"
+        }
+    },
+    {
+        "yaml": "a: >\n  x\n  y",
+        "parsed": {
+            "a": "x y"
+        }
+    },
+    {
+        "yaml": "- |\n  x",
+        "parsed": [
+            "x"
+        ]
+    },
+    {
+        "yaml": "a: |-\n  x\n",
+        "parsed": {
+            "a": "x"
+        }
+    },
+    {
+        "yaml": "a: |\n  x\n\n",
+        "parsed": {
+            "a": "x\n"
+        }
+    },
+    {
+        "yaml": "a: |+\n  x\n\n  ",
+        "parsed": {
+            "a": "x\n\n"
+        }
+    },
+    {
+        "yaml": "a: >\n  x\n\n",
+        "parsed": {
+            "a": "x\n"
+        }
     }
 ]
