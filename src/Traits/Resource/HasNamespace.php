@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace RoundlyConsulting\KubernetesApi\Traits\Resource;
 
+use ReflectionProperty;
 use RoundlyConsulting\KubernetesApi\Exceptions\NamespaceScopeException;
 
 trait HasNamespace
@@ -79,6 +80,17 @@ trait HasNamespace
     {
         $this->guardNamespaceScope($namespace);
 
+        // Pinning in either order is refused: a resource already listing every namespace, or
+        // a namespaced kind made cluster-wide, would otherwise bypass the scope.
+        // `HasListing` sits beside this trait on every resource, not on every user of it.
+        if (method_exists($this, 'listsAllNamespaces') && $this->listsAllNamespaces()) { // @phpstan-ignore function.alreadyNarrowedType (true on Resource, not on every trait user)
+            throw NamespaceScopeException::allNamespaces($namespace);
+        }
+
+        if (! $this->usesNamespaces && self::declaresNamespaces()) {
+            throw NamespaceScopeException::ignoringNamespaces($namespace);
+        }
+
         $this->namespaceScope = $namespace;
         $this->defaultNamespace = $namespace;
 
@@ -92,6 +104,15 @@ trait HasNamespace
     public function namespaceScope(): ?string
     {
         return $this->namespaceScope;
+    }
+
+    /**
+     * Whether the kind itself is namespaced (its class default), whatever
+     * `ignoreNamespace()` made of this instance.
+     */
+    private static function declaresNamespaces(): bool
+    {
+        return (new ReflectionProperty(static::class, 'usesNamespaces'))->getDefaultValue() === true;
     }
 
     protected function guardNamespaceScope(string $namespace): void

@@ -6,6 +6,7 @@ use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use RoundlyConsulting\KubernetesApi\Exceptions\NamespaceScopeException;
 use RoundlyConsulting\KubernetesApi\Facades\Kubernetes;
+use RoundlyConsulting\KubernetesApi\Resources\Node;
 use RoundlyConsulting\KubernetesApi\Resources\Pod;
 
 /*
@@ -106,4 +107,20 @@ it('exposes the scope on the exception', function (): void {
     }
 
     $this->fail('No NamespaceScopeException was thrown.');
+});
+
+it('refuses a resource already listing across all namespaces when it is bound to a scoped cluster', function (): void {
+    (new Pod)->allNamespaces()->setCluster(Kubernetes::namespace('prod'));
+})->throws(NamespaceScopeException::class, 'refuses to list across all namespaces');
+
+it('refuses a resource whose namespace was dropped when it is bound to a scoped cluster', function (): void {
+    (new Pod)->ignoreNamespace()->setCluster(Kubernetes::namespace('prod'));
+})->throws(NamespaceScopeException::class, 'refuses to drop the namespace');
+
+it('binds a resource whose wide settings were undone, and a cluster-wide kind', function (): void {
+    $pods = (new Pod)->ignoreNamespace()->ignoreNamespace(false)->allNamespaces()->allNamespaces(false)
+        ->setCluster(Kubernetes::namespace('prod'));
+
+    expect($pods->namespaceScope())->toBe('prod')
+        ->and((new Node)->setCluster(Kubernetes::namespace('prod'))->namespaceScope())->toBe('prod');
 });

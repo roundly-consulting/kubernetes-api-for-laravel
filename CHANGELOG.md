@@ -9,6 +9,9 @@ All notable changes to `kubernetes-api-for-laravel` are documented in this file.
 ### Fixed
 
 - `IntegrationGuard` accepts a bracketed IPv6 loopback apiserver (`https://[::1]:6443`).
+- A namespace scope can no longer be bypassed by call order: binding a resource that already
+  lists across all namespaces, or whose namespaced kind was made cluster-wide, to a scoped cluster
+  throws `NamespaceScopeException` (it listed every namespace before).
 
 ## 2.0.0 - 2026-11-07
 
