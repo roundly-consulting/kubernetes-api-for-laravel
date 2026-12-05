@@ -16,6 +16,7 @@ it('permits a local orbstack loopback apiserver', function () {
     (new IntegrationGuard('1', 'orbstack', 'https://127.0.0.1:26443'))->assertSafe();
     (new IntegrationGuard('1', 'orbstack', 'https://localhost:26443'))->assertSafe();
     (new IntegrationGuard('1', 'orbstack', 'https://k8s.orb.local:443'))->assertSafe();
+    (new IntegrationGuard('1', 'orbstack', 'https://[::1]:26443'))->assertSafe();
 
     expect(true)->toBeTrue();
 });

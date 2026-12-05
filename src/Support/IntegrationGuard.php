@@ -55,7 +55,8 @@ final class IntegrationGuard
 
     public function hostIsLocal(): bool
     {
-        $host = (string) parse_url($this->server, PHP_URL_HOST);
+        // parse_url() keeps an IPv6 host bracketed (`[::1]`).
+        $host = trim((string) parse_url($this->server, PHP_URL_HOST), '[]');
 
         if ($host === '') {
             return false;
