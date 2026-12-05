@@ -1,0 +1,83 @@
+{
+    "api": {
+        "status_message": "pods \"web\" already exists",
+        "reason_only": "Kubernetes API request failed: HTTP 403 Forbidden",
+        "bad_reason": "Kubernetes API request failed: HTTP 500",
+        "html": "Kubernetes API request failed: HTTP 502",
+        "redacted": "HTTP 409 AlreadyExists",
+        "redacted_no_reason": "HTTP 500",
+        "redirect_absolute": "Kubernetes API request was redirected (HTTP 302 to https://login.example.com:8443) and the redirect was not followed. The apiserver never redirects: fix the cluster URL, or opt in with withRedirects() / follow_redirects.",
+        "redirect_relative": "Kubernetes API request was redirected (HTTP 302 to https://k8s.test:6443) and the redirect was not followed. The apiserver never redirects: fix the cluster URL, or opt in with withRedirects() / follow_redirects.",
+        "redirect_default_port": "Kubernetes API request was redirected (HTTP 302 to http://example.com) and the redirect was not followed. The apiserver never redirects: fix the cluster URL, or opt in with withRedirects() / follow_redirects.",
+        "redirect_ipv6": "Kubernetes API request was redirected (HTTP 302 to https://[fd00::1]:6443) and the redirect was not followed. The apiserver never redirects: fix the cluster URL, or opt in with withRedirects() / follow_redirects.",
+        "redirect_none": "Kubernetes API request was redirected (HTTP 302 without a Location) and the redirect was not followed. The apiserver never redirects: fix the cluster URL, or opt in with withRedirects() / follow_redirects.",
+        "redirect_bad_host": "Kubernetes API request was redirected (HTTP 302 to an unparseable location) and the redirect was not followed. The apiserver never redirects: fix the cluster URL, or opt in with withRedirects() / follow_redirects.",
+        "malformed": "Malformed TokenRequest response from the Kubernetes API (HTTP 201)."
+    },
+    "api_accessors": {
+        "status": 422,
+        "reason": "Invalid",
+        "apiMessage": "bad",
+        "details": {
+            "name": "web",
+            "causes": [
+                {
+                    "field": "spec"
+                }
+            ]
+        },
+        "noDetails": []
+    },
+    "config": {
+        "missing_url": "No cluster URL configured for cluster 'prod'.",
+        "missing_url_ad_hoc": "No cluster URL configured for this ad-hoc cluster.",
+        "unknown_source": "Cluster 'prod' has an unknown source 'ftp'. Use 'url', 'kubeconfig' or 'in-cluster'.",
+        "invalid_setting_string": "Configuration value [kubernetes.client.options.timeout] must be a number of seconds (0 or more), [five] given.",
+        "invalid_setting_empty": "Configuration value [k] must be x, [''] given.",
+        "invalid_setting_int": "Configuration value [k] must be x, [-1] given.",
+        "invalid_setting_bool": "Configuration value [k] must be x, [true] given.",
+        "invalid_setting_float": "Configuration value [k] must be x, [2.5] given.",
+        "invalid_setting_array": "Configuration value [k] must be x, [array] given.",
+        "unbound": "Pod is not bound to a cluster. Resolve it through the Kubernetes facade or call setCluster().",
+        "not_found": "No cluster 'prod' definition found.",
+        "no_url_request": "No cluster URL configured for this ad-hoc cluster.",
+        "verify": "Configuration value [kubernetes.clusters.default.verify] must be a boolean (true/false, 1/0, on/off or yes/no), [ture] given."
+    },
+    "resource": {
+        "missing_name": "A resource name is required for this request: call setName() first.",
+        "unusable_name": "'url' cannot be used as a resource name: it is not a valid method name or a Cluster method already answers it.",
+        "unknown": "'gizmos' is neither a resource class nor a registered resource name.",
+        "segment_name": "'../etc' is not a valid resource name.",
+        "segment_name_type": "int is not a valid resource name.",
+        "segment_namespace": "'Prod' is not a valid namespace.",
+        "segment_plural": "'pods/x' is not a valid resource plural.",
+        "segment_api_version": "'apps//v1' is not a valid apiVersion.",
+        "label_key": "'bad key' is not a valid label key.",
+        "label_value": "'a,b' is not a valid label value.",
+        "cluster_role_binding_subject": "The ServiceAccount subject 'ci' needs a namespace on a ClusterRoleBinding.",
+        "job_selector": "A resource name is required for this request: call setName() first.",
+        "service_dns": "A resource name is required for this request: call setName() first.",
+        "volume_secret": "A resource name is required for this request: call setName() first.",
+        "traefik_host": "'a`) || Host(`b' is not a valid Traefik Host() hostname.",
+        "traefik_path": "'api' is not a valid Traefik PathPrefix() path.",
+        "token_unnamed": "Name the service account before requesting a token: setName().",
+        "token_dry_run": "A dry-run TokenRequest mints no token: call requestToken() without dryRun().",
+        "token_audience": "Every token audience must be a non-empty string.",
+        "token_lifetime": "A token must live at least 600 seconds (the apiserver minimum), 599 given.",
+        "token_bind_kind": "A token can be bound to a Pod, Secret or Node, not a ConfigMap.",
+        "token_bind_uid": "Bind a token to an existing Pod, with metadata.name and metadata.uid: find() it first."
+    },
+    "scope": {
+        "rescope": "This client is scoped to namespace 'prod' and refuses namespace 'dev'.",
+        "all_namespaces": "This client is scoped to namespace 'prod' and refuses to list across all namespaces.",
+        "ignore": "This client is scoped to namespace 'prod' and refuses to drop the namespace from a namespaced resource.",
+        "set_namespace": "This client is scoped to namespace 'prod' and refuses namespace 'dev'.",
+        "default_namespace": "This client is scoped to namespace 'prod' and refuses namespace 'dev'.",
+        "invalid": "'Prod' is not a valid namespace."
+    },
+    "rate_limit": "Rate limit for cluster [prod] exceeded. Retry in 3 second(s).",
+    "kubeconfig": {
+        "in_cluster_env": "Not running in-cluster: KUBERNETES_SERVICE_HOST/PORT are not set.",
+        "in_cluster_token": "Service-account token not found at /nope/token."
+    }
+}

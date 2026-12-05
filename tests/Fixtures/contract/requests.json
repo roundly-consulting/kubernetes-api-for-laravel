@@ -1,0 +1,513 @@
+{
+    "list_selectors": [
+        {
+            "method": "GET",
+            "url": "https://k8s.test:6443/api/v1/namespaces/apps/pods?pretty=1&labelSelector=app%3Dweb%2Ctier%21%3Ddb%2Cenv%20in%20%28prod%2Cstage%29%2Czone%20notin%20%28a%29%2Cexample.com%2Fowner%2C%21canary&fieldSelector=status.phase%3DRunning%2Cspec.nodeName%21%3Dnode-1&limit=5&continue=token-1",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"v1\",\n    \"kind\": \"Pod\"\n}"
+        }
+    ],
+    "list_all_namespaces": [
+        {
+            "method": "GET",
+            "url": "https://k8s.test:6443/apis/apps/v1/deployments?pretty=1",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"apps/v1\",\n    \"kind\": \"Deployment\"\n}"
+        }
+    ],
+    "list_cluster_scoped": [
+        {
+            "method": "GET",
+            "url": "https://k8s.test:6443/api/v1/nodes?pretty=0",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"v1\",\n    \"kind\": \"Node\"\n}"
+        }
+    ],
+    "list_custom_query": [
+        {
+            "method": "GET",
+            "url": "https://k8s.test:6443/api/v1/namespaces/apps/configmaps?resourceVersion=0&pretty=1&x=a%20b%26c%23d%2Be%2Ff",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"v1\",\n    \"kind\": \"ConfigMap\"\n}"
+        }
+    ],
+    "find": [
+        {
+            "method": "GET",
+            "url": "https://k8s.test:6443/api/v1/namespaces/apps/pods/web-0?pretty=1",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"v1\",\n    \"kind\": \"Pod\",\n    \"metadata\": {\n        \"name\": \"web-0\"\n    }\n}"
+        }
+    ],
+    "find_rbac_name": [
+        {
+            "method": "GET",
+            "url": "https://k8s.test:6443/apis/rbac.authorization.k8s.io/v1/clusterroles/system:controller:job@x%2By?pretty=1",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"rbac.authorization.k8s.io/v1\",\n    \"kind\": \"ClusterRole\",\n    \"metadata\": {\n        \"name\": \"system:controller:job@x+y\"\n    }\n}"
+        }
+    ],
+    "find_namespace_resource": [
+        {
+            "method": "GET",
+            "url": "https://k8s.test:6443/api/v1/namespaces/prod?pretty=1",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"v1\",\n    \"kind\": \"Namespace\",\n    \"metadata\": {\n        \"name\": \"prod\"\n    }\n}"
+        }
+    ],
+    "find_scoped": [
+        {
+            "method": "GET",
+            "url": "https://k8s.test:6443/api/v1/namespaces/prod/secrets/db?pretty=1",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"v1\",\n    \"kind\": \"Secret\",\n    \"metadata\": {\n        \"namespace\": \"prod\",\n        \"name\": \"db\"\n    }\n}"
+        }
+    ],
+    "create": [
+        {
+            "method": "POST",
+            "url": "https://k8s.test:6443/api/v1/namespaces/apps/configmaps?pretty=1&fieldManager=roundly",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"v1\",\n    \"data\": {\n        \"app.env\": \"A=1\",\n        \"note\": \"h\\u00e9llo/\\u65e5\\u672c \\ud83d\\ude00\"\n    },\n    \"kind\": \"ConfigMap\",\n    \"metadata\": {\n        \"name\": \"cfg\",\n        \"labels\": {\n            \"app\": \"web\"\n        }\n    }\n}"
+        }
+    ],
+    "create_dry_run": [
+        {
+            "method": "POST",
+            "url": "https://k8s.test:6443/api/v1/namespaces/apps/secrets?pretty=1&dryRun=All&fieldManager=roundly",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"v1\",\n    \"data\": {\n        \"password\": \"czNjcmV0\"\n    },\n    \"kind\": \"Secret\",\n    \"metadata\": {\n        \"name\": \"creds\"\n    }\n}"
+        }
+    ],
+    "create_generate_name": [
+        {
+            "method": "POST",
+            "url": "https://k8s.test:6443/apis/batch/v1/namespaces/apps/jobs?pretty=1&fieldManager=roundly",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"batch/v1\",\n    \"kind\": \"Job\",\n    \"metadata\": {\n        \"generateName\": \"job-\"\n    }\n}"
+        }
+    ],
+    "create_without_manager": [
+        {
+            "method": "POST",
+            "url": "https://k8s.test:6443/api/v1/namespaces/apps/services?pretty=1",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"v1\",\n    \"kind\": \"Service\",\n    \"metadata\": {\n        \"name\": \"web\"\n    }\n}"
+        }
+    ],
+    "update": [
+        {
+            "method": "PUT",
+            "url": "https://k8s.test:6443/apis/apps/v1/namespaces/apps/deployments/web?pretty=1&fieldManager=roundly",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"apps/v1\",\n    \"kind\": \"Deployment\",\n    \"metadata\": {\n        \"name\": \"web\"\n    },\n    \"spec\": {\n        \"replicas\": 3\n    }\n}"
+        }
+    ],
+    "update_or_create_found": [
+        {
+            "method": "GET",
+            "url": "https://k8s.test:6443/apis/apps/v1/namespaces/apps/deployments/web?pretty=1",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"apps/v1\",\n    \"kind\": \"Deployment\",\n    \"metadata\": {\n        \"name\": \"web\"\n    },\n    \"spec\": {\n        \"replicas\": 2\n    }\n}"
+        },
+        {
+            "method": "PUT",
+            "url": "https://k8s.test:6443/apis/apps/v1/namespaces/apps/deployments/web?pretty=1&fieldManager=roundly",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"apps/v1\",\n    \"kind\": \"Deployment\",\n    \"metadata\": {\n        \"name\": \"web\",\n        \"resourceVersion\": \"42\"\n    },\n    \"spec\": {\n        \"replicas\": 2\n    }\n}"
+        }
+    ],
+    "update_or_create_missing": [
+        {
+            "method": "GET",
+            "url": "https://k8s.test:6443/apis/apps/v1/namespaces/apps/deployments/web?pretty=1",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"apps/v1\",\n    \"kind\": \"Deployment\",\n    \"metadata\": {\n        \"name\": \"web\"\n    },\n    \"spec\": {\n        \"replicas\": 2\n    }\n}"
+        },
+        {
+            "method": "POST",
+            "url": "https://k8s.test:6443/apis/apps/v1/namespaces/apps/deployments?pretty=1&fieldManager=roundly",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"apps/v1\",\n    \"kind\": \"Deployment\",\n    \"metadata\": {\n        \"name\": \"web\"\n    },\n    \"spec\": {\n        \"replicas\": 2\n    }\n}"
+        }
+    ],
+    "patch_strategic": [
+        {
+            "method": "PATCH",
+            "url": "https://k8s.test:6443/apis/apps/v1/namespaces/apps/deployments/web?pretty=1&fieldManager=roundly",
+            "headers": {
+                "content-type": "application/strategic-merge-patch+json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\"spec\":{\"replicas\":2}}"
+        }
+    ],
+    "patch_merge": [
+        {
+            "method": "PATCH",
+            "url": "https://k8s.test:6443/api/v1/namespaces/apps/configmaps/cfg?pretty=1&fieldManager=roundly",
+            "headers": {
+                "content-type": "application/merge-patch+json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\"data\":{\"note\":\"h\\u00e9llo/\\u65e5\\u672c\"},\"metadata\":{\"labels\":{\"gone\":null}}}"
+        }
+    ],
+    "patch_json": [
+        {
+            "method": "PATCH",
+            "url": "https://k8s.test:6443/apis/apps/v1/namespaces/apps/deployments/web?pretty=1&fieldManager=roundly",
+            "headers": {
+                "content-type": "application/json-patch+json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "[{\"op\":\"replace\",\"path\":\"/spec/replicas\",\"value\":4}]"
+        }
+    ],
+    "patch_apply": [
+        {
+            "method": "PATCH",
+            "url": "https://k8s.test:6443/apis/apps/v1/namespaces/apps/deployments/web?pretty=1&dryRun=All&fieldManager=roundly&force=true",
+            "headers": {
+                "content-type": "application/apply-patch+yaml",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"name\":\"web\"}}"
+        }
+    ],
+    "patch_apply_fallback_manager": [
+        {
+            "method": "PATCH",
+            "url": "https://k8s.test:6443/apis/apps/v1/namespaces/apps/deployments/web?pretty=1&fieldManager=kubernetes-api-for-laravel",
+            "headers": {
+                "content-type": "application/apply-patch+yaml",
+                "accept-encoding": "gzip, deflate",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\"spec\":{\"replicas\":1}}"
+        }
+    ],
+    "patch_merge_ignores_force": [
+        {
+            "method": "PATCH",
+            "url": "https://k8s.test:6443/apis/apps/v1/namespaces/apps/deployments/web?pretty=1&fieldManager=roundly",
+            "headers": {
+                "content-type": "application/merge-patch+json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\"spec\":[]}"
+        }
+    ],
+    "delete_default": [
+        {
+            "method": "DELETE",
+            "url": "https://k8s.test:6443/api/v1/namespaces/apps/pods/web-0?pretty=1",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"v1\",\n    \"kind\": \"DeleteOptions\",\n    \"propagationPolicy\": \"Foreground\"\n}"
+        }
+    ],
+    "delete_options": [
+        {
+            "method": "DELETE",
+            "url": "https://k8s.test:6443/api/v1/namespaces/apps/pods/web-0?gracePeriodSeconds=0&dryRun=All",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"v1\",\n    \"gracePeriodSeconds\": 0,\n    \"kind\": \"DeleteOptions\",\n    \"propagationPolicy\": \"Background\"\n}"
+        }
+    ],
+    "scale": [
+        {
+            "method": "PATCH",
+            "url": "https://k8s.test:6443/apis/apps/v1/namespaces/apps/deployments/web/scale?pretty=1&fieldManager=roundly",
+            "headers": {
+                "content-type": "application/merge-patch+json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\"spec\":{\"replicas\":4}}"
+        }
+    ],
+    "rollout_restart": [
+        {
+            "method": "PATCH",
+            "url": "https://k8s.test:6443/apis/apps/v1/namespaces/apps/statefulsets/db?pretty=1&fieldManager=roundly",
+            "headers": {
+                "content-type": "application/strategic-merge-patch+json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\"spec\":{\"template\":{\"metadata\":{\"annotations\":{\"kubectl.kubernetes.io/restartedAt\":\"2026-01-02T03:04:05+00:00\"}}}}}"
+        }
+    ],
+    "logs": [
+        {
+            "method": "GET",
+            "url": "https://k8s.test:6443/api/v1/namespaces/apps/pods/web-0/log?container=app&tailLines=10&sinceSeconds=60&timestamps=true&previous=true&limitBytes=1024",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": ""
+        }
+    ],
+    "logs_default": [
+        {
+            "method": "GET",
+            "url": "https://k8s.test:6443/api/v1/namespaces/apps/pods/web-0/log",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": ""
+        }
+    ],
+    "stream_logs": [
+        {
+            "method": "GET",
+            "url": "https://k8s.test:6443/api/v1/namespaces/apps/pods/web-0/log?follow=true",
+            "headers": {
+                "content-type": "application/json",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": ""
+        }
+    ],
+    "watch": [
+        {
+            "method": "GET",
+            "url": "https://k8s.test:6443/api/v1/namespaces/apps/pods?resourceVersion=10&timeoutSeconds=30&watch=1&labelSelector=app%3Dweb",
+            "headers": {
+                "content-type": "application/json",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"v1\",\n    \"kind\": \"Pod\"\n}"
+        }
+    ],
+    "watch_all_namespaces": [
+        {
+            "method": "GET",
+            "url": "https://k8s.test:6443/api/v1/events?watch=1",
+            "headers": {
+                "content-type": "application/json",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"v1\",\n    \"kind\": \"Event\"\n}"
+        }
+    ],
+    "token_request": [
+        {
+            "method": "POST",
+            "url": "https://k8s.test:6443/api/v1/namespaces/apps/serviceaccounts/ci/token",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\"apiVersion\":\"authentication.k8s.io/v1\",\"kind\":\"TokenRequest\",\"spec\":{\"audiences\":[\"vault\",\"https://k8s.test\"],\"expirationSeconds\":900,\"boundObjectRef\":{\"kind\":\"Pod\",\"apiVersion\":\"v1\",\"name\":\"web-0\",\"uid\":\"uid-1\"}}}"
+        }
+    ],
+    "token_request_minimal": [
+        {
+            "method": "POST",
+            "url": "https://k8s.test:6443/api/v1/namespaces/apps/serviceaccounts/ci/token",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\"apiVersion\":\"authentication.k8s.io/v1\",\"kind\":\"TokenRequest\",\"spec\":{}}"
+        }
+    ],
+    "version": [
+        {
+            "method": "GET",
+            "url": "https://k8s.test:6443/version",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": ""
+        }
+    ],
+    "traefik_override": [
+        {
+            "method": "GET",
+            "url": "https://k8s.test:6443/apis/traefik.containo.us/v1alpha1/namespaces/apps/middlewares/https?pretty=1",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"traefik.containo.us/v1alpha1\",\n    \"kind\": \"Middleware\",\n    \"metadata\": {\n        \"name\": \"https\"\n    }\n}"
+        }
+    ],
+    "traefik_list": [
+        {
+            "method": "GET",
+            "url": "https://k8s.test:6443/apis/traefik.io/v1alpha1/namespaces/apps/ingressroutes?pretty=1",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"traefik.io/v1alpha1\",\n    \"kind\": \"IngressRoute\"\n}"
+        }
+    ],
+    "custom_resource": [
+        {
+            "method": "GET",
+            "url": "https://k8s.test:6443/apis/example.com/v1/namespaces/apps/applications/shop?pretty=1",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"example.com/v1\",\n    \"kind\": \"Application\",\n    \"metadata\": {\n        \"name\": \"shop\"\n    }\n}"
+        }
+    ],
+    "path_prefix": [
+        {
+            "method": "GET",
+            "url": "https://rancher.test/k8s/clusters/c-1/api/v1/namespaces/apps/pods/web-0?pretty=1",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate",
+                "user-agent": "roundly",
+                "authorization": "Bearer test-token"
+            },
+            "body": "{\n    \"apiVersion\": \"v1\",\n    \"kind\": \"Pod\",\n    \"metadata\": {\n        \"name\": \"web-0\"\n    }\n}"
+        }
+    ],
+    "no_token": [
+        {
+            "method": "GET",
+            "url": "http://127.0.0.1:8001/api/v1/namespaces/default/pods?pretty=1",
+            "headers": {
+                "content-type": "application/json",
+                "accept-encoding": "gzip, deflate"
+            },
+            "body": "{\n    \"apiVersion\": \"v1\",\n    \"kind\": \"Pod\"\n}"
+        }
+    ],
+    "exec_path": "/api/v1/namespaces/apps/pods/web-0/exec?stdout=true&stderr=true&stdin=false&tty=true&container=app&command=sh&command=-c&command=echo%20a%26b%20c",
+    "exec_path_default": "/api/v1/namespaces/apps/pods/web-0/exec?stdout=true&stderr=true&stdin=false&tty=false&command=ls"
+}

@@ -1,0 +1,667 @@
+{
+    "names": [
+        {
+            "name": "web-0",
+            "segment": "web-0"
+        },
+        {
+            "name": "system:controller:job",
+            "segment": "system:controller:job"
+        },
+        {
+            "name": "user@example.com",
+            "segment": "user@example.com"
+        },
+        {
+            "name": "a+b",
+            "segment": "a%2Bb"
+        },
+        {
+            "name": "é",
+            "segment": "%C3%A9"
+        },
+        {
+            "name": "a.b_c~d",
+            "segment": "a.b_c~d"
+        },
+        {
+            "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "segment": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+            "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "segment": "'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' is not a valid resource name."
+        },
+        {
+            "name": ".",
+            "segment": "'.' is not a valid resource name."
+        },
+        {
+            "name": "..",
+            "segment": "'..' is not a valid resource name."
+        },
+        {
+            "name": "a/b",
+            "segment": "'a/b' is not a valid resource name."
+        },
+        {
+            "name": "a%2F",
+            "segment": "'a%2F' is not a valid resource name."
+        },
+        {
+            "name": "a b",
+            "segment": "'a b' is not a valid resource name."
+        },
+        {
+            "name": "a\tb",
+            "segment": "'a\tb' is not a valid resource name."
+        },
+        {
+            "name": "",
+            "segment": "A resource name is required for this request: call setName() first."
+        },
+        {
+            "name": "ab",
+            "segment": "'ab' is not a valid resource name."
+        }
+    ],
+    "namespaces": {
+        "default": "default",
+        "kube-system": "kube-system",
+        "a": "a",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": "'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' is not a valid namespace.",
+        "Prod": "'Prod' is not a valid namespace.",
+        "-a": "'-a' is not a valid namespace.",
+        "a-": "'a-' is not a valid namespace.",
+        "a.b": "'a.b' is not a valid namespace.",
+        "1abc": "1abc"
+    },
+    "api_versions": {
+        "v1": "v1",
+        "apps/v1": "apps/v1",
+        "traefik.io/v1alpha1": "traefik.io/v1alpha1",
+        "rbac.authorization.k8s.io/v1": "rbac.authorization.k8s.io/v1",
+        "apps//v1": "'apps//v1' is not a valid apiVersion.",
+        "/v1": "'/v1' is not a valid apiVersion.",
+        "Apps/v1": "'Apps/v1' is not a valid apiVersion.",
+        "apps/v1/x": "'apps/v1/x' is not a valid apiVersion.",
+        "": "'' is not a valid apiVersion."
+    },
+    "labels": [
+        {
+            "key": "app",
+            "value": "web",
+            "selector": "app=web"
+        },
+        {
+            "key": "example.com/owner",
+            "value": "a.b-c_d",
+            "selector": "example.com/owner=a.b-c_d"
+        },
+        {
+            "key": "app",
+            "value": "",
+            "selector": "app="
+        },
+        {
+            "key": "a/b/c",
+            "value": "x",
+            "selector": "'a/b/c' is not a valid label key."
+        },
+        {
+            "key": "Example.com/x",
+            "value": "y",
+            "selector": "'Example.com/x' is not a valid label key."
+        },
+        {
+            "key": "-app",
+            "value": "x",
+            "selector": "'-app' is not a valid label key."
+        },
+        {
+            "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "selector": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        {
+            "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "value": "x",
+            "selector": "'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' is not a valid label key."
+        },
+        {
+            "key": "app",
+            "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "selector": "'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb' is not a valid label value."
+        },
+        {
+            "key": "app",
+            "value": "a b",
+            "selector": "'a b' is not a valid label value."
+        },
+        {
+            "key": "app",
+            "value": "-x",
+            "selector": "'-x' is not a valid label value."
+        },
+        {
+            "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/x",
+            "value": "y",
+            "selector": "'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/x' is not a valid label key."
+        }
+    ],
+    "rate_limit_keys": {
+        "https://K8S.example:6443/": "k8s.example:6443",
+        "https://k8s.example:443": "k8s.example",
+        "http://k8s.example:80": "k8s.example",
+        "http://k8s.example:443": "k8s.example:443",
+        "https://rancher.test/k8s/clusters/c-1/": "rancher.test/k8s/clusters/c-1",
+        "https://[fd00::1]:6443": "[fd00::1]:6443",
+        "not a url": "not a url",
+        "": "default",
+        "https://k8s.example": "k8s.example"
+    },
+    "query_strings": {
+        "selector": "labelSelector=env%20in%20%28prod%2Cstage%29%2C%21canary&pretty=1",
+        "special": "x=a%20b%26c%23d%2Be%2Ff%3Fg%3Dh~i&empty=",
+        "repeated": "command=sh&command=-c&command=echo%20hi&stdout=true",
+        "bools": "a=1&b=0",
+        "unicode": "q=h%C3%A9llo%20%E6%97%A5%E6%9C%AC"
+    },
+    "images": [
+        {
+            "image": "nginx",
+            "tag": "latest",
+            "result": "nginx:latest"
+        },
+        {
+            "image": "nginx",
+            "tag": "1.27",
+            "result": "nginx:1.27"
+        },
+        {
+            "image": "nginx",
+            "tag": null,
+            "result": "nginx"
+        },
+        {
+            "image": "nginx:1.27",
+            "tag": "latest",
+            "result": "nginx:1.27"
+        },
+        {
+            "image": "nginx@sha256:abc",
+            "tag": "latest",
+            "result": "nginx@sha256:abc"
+        },
+        {
+            "image": "registry:5000/app",
+            "tag": "v1",
+            "result": "registry:5000/app:v1"
+        },
+        {
+            "image": "registry:5000/app:v2",
+            "tag": "v1",
+            "result": "registry:5000/app:v2"
+        },
+        {
+            "image": "ghcr.io/org/app",
+            "tag": "main",
+            "result": "ghcr.io/org/app:main"
+        }
+    ],
+    "volume_names": {
+        "db": {
+            "secret": "db-secret-volume",
+            "configMap": "db-config-volume"
+        },
+        "tls.example.com": {
+            "secret": "tls-example-com-secret-volume",
+            "configMap": "tls-example-com-config-volume"
+        },
+        "Weird_Name.With.Dots": {
+            "secret": "weird-name-with-dots-secret-volume",
+            "configMap": "weird-name-with-dots-config-volume"
+        },
+        "very-long-secret-name.very-long-secret-name.very-long-secret-name.very-long-secret-name.very-long-secret-name.": {
+            "secret": "very-long-secret-name-very-long-secret-name-very-secret-volume",
+            "configMap": "very-long-secret-name-very-long-secret-name-very-config-volume"
+        },
+        "-lead.trail-": {
+            "secret": "lead-trail-secret-volume",
+            "configMap": "lead-trail-config-volume"
+        }
+    },
+    "traefik_hosts": {
+        "example.com": "Host(`example.com`)",
+        "a-b.c": "Host(`a-b.c`)",
+        "localhost": "Host(`localhost`)",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com": "Host(`aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com`)",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com": "'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com' is not a valid Traefik Host() hostname.",
+        "a..b": "'a..b' is not a valid Traefik Host() hostname.",
+        "-a.com": "'-a.com' is not a valid Traefik Host() hostname.",
+        "a`b": "'a`b' is not a valid Traefik Host() hostname.",
+        "exa mple.com": "'exa mple.com' is not a valid Traefik Host() hostname.",
+        "": "'' is not a valid Traefik Host() hostname."
+    },
+    "traefik_paths": {
+        "/": "PathPrefix(`/`)",
+        "/api": "PathPrefix(`/api`)",
+        "/a-b/c?d": "PathPrefix(`/a-b/c?d`)",
+        "api": "'api' is not a valid Traefik PathPrefix() path.",
+        "/a b": "'/a b' is not a valid Traefik PathPrefix() path.",
+        "/a`b": "'/a`b' is not a valid Traefik PathPrefix() path.",
+        "/a\u0001": "'/a\u0001' is not a valid Traefik PathPrefix() path."
+    },
+    "traefik_ports": [
+        {
+            "port": 80,
+            "sent": 80
+        },
+        {
+            "port": "80",
+            "sent": 80
+        },
+        {
+            "port": "http",
+            "sent": "http"
+        },
+        {
+            "port": "08",
+            "sent": 8
+        },
+        {
+            "port": " 80",
+            "sent": " 80"
+        },
+        {
+            "port": "-1",
+            "sent": "-1"
+        }
+    ],
+    "api_paths": {
+        "/version": {
+            "apiVersion": null,
+            "namespace": null,
+            "plural": null,
+            "name": null,
+            "subresource": null,
+            "version": true,
+            "isResource": false,
+            "label": ""
+        },
+        "/api/v1/pods": {
+            "apiVersion": "v1",
+            "namespace": null,
+            "plural": "pods",
+            "name": null,
+            "subresource": null,
+            "version": false,
+            "isResource": true,
+            "label": "pods"
+        },
+        "/api/v1/namespaces/apps/pods/web-0/log": {
+            "apiVersion": "v1",
+            "namespace": "apps",
+            "plural": "pods",
+            "name": "web-0",
+            "subresource": "log",
+            "version": false,
+            "isResource": true,
+            "label": "pods"
+        },
+        "/apis/apps/v1/namespaces/prod/deployments/web/scale": {
+            "apiVersion": "apps/v1",
+            "namespace": "prod",
+            "plural": "deployments",
+            "name": "web",
+            "subresource": "scale",
+            "version": false,
+            "isResource": true,
+            "label": "deployments.apps"
+        },
+        "/api/v1/namespaces": {
+            "apiVersion": "v1",
+            "namespace": null,
+            "plural": "namespaces",
+            "name": null,
+            "subresource": null,
+            "version": false,
+            "isResource": true,
+            "label": "namespaces"
+        },
+        "/api/v1/namespaces/prod": {
+            "apiVersion": "v1",
+            "namespace": null,
+            "plural": "namespaces",
+            "name": "prod",
+            "subresource": null,
+            "version": false,
+            "isResource": true,
+            "label": "namespaces"
+        },
+        "/apis/rbac.authorization.k8s.io/v1/clusterroles/system:controller:job": {
+            "apiVersion": "rbac.authorization.k8s.io/v1",
+            "namespace": null,
+            "plural": "clusterroles",
+            "name": "system:controller:job",
+            "subresource": null,
+            "version": false,
+            "isResource": true,
+            "label": "clusterroles.rbac.authorization.k8s.io"
+        },
+        "/api/v1/namespaces/apps/pods/a%2Bb?pretty=1": {
+            "apiVersion": "v1",
+            "namespace": "apps",
+            "plural": "pods",
+            "name": "a+b",
+            "subresource": null,
+            "version": false,
+            "isResource": true,
+            "label": "pods"
+        },
+        "/healthz": {
+            "apiVersion": null,
+            "namespace": null,
+            "plural": null,
+            "name": null,
+            "subresource": null,
+            "version": false,
+            "isResource": false,
+            "label": ""
+        },
+        "/apis/apps": {
+            "apiVersion": null,
+            "namespace": null,
+            "plural": null,
+            "name": null,
+            "subresource": null,
+            "version": false,
+            "isResource": false,
+            "label": ""
+        }
+    },
+    "kinds": {
+        "clusterRoles": {
+            "kind": "ClusterRole",
+            "apiVersion": "rbac.authorization.k8s.io/v1",
+            "plural": "clusterroles",
+            "namespaced": false
+        },
+        "clusterRoleBindings": {
+            "kind": "ClusterRoleBinding",
+            "apiVersion": "rbac.authorization.k8s.io/v1",
+            "plural": "clusterrolebindings",
+            "namespaced": false
+        },
+        "configMaps": {
+            "kind": "ConfigMap",
+            "apiVersion": "v1",
+            "plural": "configmaps",
+            "namespaced": true
+        },
+        "cronJobs": {
+            "kind": "CronJob",
+            "apiVersion": "batch/v1",
+            "plural": "cronjobs",
+            "namespaced": true
+        },
+        "daemonSets": {
+            "kind": "DaemonSet",
+            "apiVersion": "apps/v1",
+            "plural": "daemonsets",
+            "namespaced": true
+        },
+        "deployments": {
+            "kind": "Deployment",
+            "apiVersion": "apps/v1",
+            "plural": "deployments",
+            "namespaced": true
+        },
+        "endpoints": {
+            "kind": "Endpoints",
+            "apiVersion": "v1",
+            "plural": "endpoints",
+            "namespaced": true
+        },
+        "events": {
+            "kind": "Event",
+            "apiVersion": "v1",
+            "plural": "events",
+            "namespaced": true
+        },
+        "horizontalPodAutoscalers": {
+            "kind": "HorizontalPodAutoscaler",
+            "apiVersion": "autoscaling/v2",
+            "plural": "horizontalpodautoscalers",
+            "namespaced": true
+        },
+        "ingresses": {
+            "kind": "Ingress",
+            "apiVersion": "networking.k8s.io/v1",
+            "plural": "ingresses",
+            "namespaced": true
+        },
+        "jobs": {
+            "kind": "Job",
+            "apiVersion": "batch/v1",
+            "plural": "jobs",
+            "namespaced": true
+        },
+        "limitRanges": {
+            "kind": "LimitRange",
+            "apiVersion": "v1",
+            "plural": "limitranges",
+            "namespaced": true
+        },
+        "namespaces": {
+            "kind": "Namespace",
+            "apiVersion": "v1",
+            "plural": "namespaces",
+            "namespaced": false
+        },
+        "networkPolicies": {
+            "kind": "NetworkPolicy",
+            "apiVersion": "networking.k8s.io/v1",
+            "plural": "networkpolicies",
+            "namespaced": true
+        },
+        "nodes": {
+            "kind": "Node",
+            "apiVersion": "v1",
+            "plural": "nodes",
+            "namespaced": false
+        },
+        "persistentVolumes": {
+            "kind": "PersistentVolume",
+            "apiVersion": "v1",
+            "plural": "persistentvolumes",
+            "namespaced": false
+        },
+        "persistentVolumeClaims": {
+            "kind": "PersistentVolumeClaim",
+            "apiVersion": "v1",
+            "plural": "persistentvolumeclaims",
+            "namespaced": true
+        },
+        "pods": {
+            "kind": "Pod",
+            "apiVersion": "v1",
+            "plural": "pods",
+            "namespaced": true
+        },
+        "replicaSets": {
+            "kind": "ReplicaSet",
+            "apiVersion": "apps/v1",
+            "plural": "replicasets",
+            "namespaced": true
+        },
+        "replicationControllers": {
+            "kind": "ReplicationController",
+            "apiVersion": "v1",
+            "plural": "replicationcontrollers",
+            "namespaced": true
+        },
+        "resourceQuotas": {
+            "kind": "ResourceQuota",
+            "apiVersion": "v1",
+            "plural": "resourcequotas",
+            "namespaced": true
+        },
+        "roles": {
+            "kind": "Role",
+            "apiVersion": "rbac.authorization.k8s.io/v1",
+            "plural": "roles",
+            "namespaced": true
+        },
+        "roleBindings": {
+            "kind": "RoleBinding",
+            "apiVersion": "rbac.authorization.k8s.io/v1",
+            "plural": "rolebindings",
+            "namespaced": true
+        },
+        "secrets": {
+            "kind": "Secret",
+            "apiVersion": "v1",
+            "plural": "secrets",
+            "namespaced": true
+        },
+        "serviceAccounts": {
+            "kind": "ServiceAccount",
+            "apiVersion": "v1",
+            "plural": "serviceaccounts",
+            "namespaced": true
+        },
+        "services": {
+            "kind": "Service",
+            "apiVersion": "v1",
+            "plural": "services",
+            "namespaced": true
+        },
+        "statefulSets": {
+            "kind": "StatefulSet",
+            "apiVersion": "apps/v1",
+            "plural": "statefulsets",
+            "namespaced": true
+        },
+        "storageClasses": {
+            "kind": "StorageClass",
+            "apiVersion": "storage.k8s.io/v1",
+            "plural": "storageclasses",
+            "namespaced": false
+        },
+        "traefikIngressRoutes": {
+            "kind": "IngressRoute",
+            "apiVersion": "traefik.io/v1alpha1",
+            "plural": "ingressroutes",
+            "namespaced": true
+        },
+        "traefikMiddlewares": {
+            "kind": "Middleware",
+            "apiVersion": "traefik.io/v1alpha1",
+            "plural": "middlewares",
+            "namespaced": true
+        },
+        "traefikServersTransports": {
+            "kind": "ServersTransport",
+            "apiVersion": "traefik.io/v1alpha1",
+            "plural": "serverstransports",
+            "namespaced": true
+        },
+        "traefikTlsOptions": {
+            "kind": "TLSOption",
+            "apiVersion": "traefik.io/v1alpha1",
+            "plural": "tlsoptions",
+            "namespaced": true
+        },
+        "traefikTlsStores": {
+            "kind": "TLSStore",
+            "apiVersion": "traefik.io/v1alpha1",
+            "plural": "tlsstores",
+            "namespaced": true
+        }
+    },
+    "plurals": {
+        "Application": "applications",
+        "Policy": "policies",
+        "Gateway": "gateways",
+        "HTTPRoute": "httproutes",
+        "Certificate": "certificates",
+        "Issuer": "issuers",
+        "ClusterIssuer": "clusterissuers",
+        "Box": "boxes",
+        "Bus": "buses",
+        "Status": "statuses",
+        "Index": "indices",
+        "Proxy": "proxies",
+        "Leaf": "leaves",
+        "Knife": "knives",
+        "Child": "children",
+        "Person": "people",
+        "Mouse": "mice",
+        "Data": "data",
+        "Equipment": "equipment",
+        "Information": "information",
+        "Series": "series",
+        "Sheep": "sheep",
+        "Middleware": "middleware",
+        "Endpoints": "endpoints",
+        "Alias": "aliases",
+        "Quiz": "quizzes",
+        "Matrix": "matrices",
+        "Vertex": "vertices",
+        "Analysis": "analyses",
+        "Crisis": "crises",
+        "Hero": "heroes",
+        "Photo": "photos",
+        "Video": "videos",
+        "Radio": "radios",
+        "Day": "days",
+        "Key": "keys",
+        "Query": "queries",
+        "Story": "stories",
+        "Wolf": "wolves",
+        "Roof": "roofs",
+        "Chef": "chefs",
+        "Life": "lives",
+        "Wife": "wives",
+        "Safe": "safes",
+        "Man": "men",
+        "Woman": "women",
+        "Foot": "feet",
+        "Tooth": "teeth",
+        "Goose": "geese",
+        "Ox": "oxen",
+        "Cactus": "cacti",
+        "Octopus": "octopuses",
+        "Virus": "viri",
+        "Campus": "campuses",
+        "Bonus": "bonuses",
+        "Fish": "fish",
+        "News": "news",
+        "Audio": "audio",
+        "Software": "software",
+        "Feedback": "feedback",
+        "Address": "addresses",
+        "Class": "classes",
+        "Glass": "glasses",
+        "Bash": "bashes",
+        "Watch": "watches",
+        "Search": "searches",
+        "Fox": "foxes",
+        "Buzz": "buzzs",
+        "Quota": "quotas",
+        "Schema": "schemas",
+        "Datum": "data",
+        "Medium": "media",
+        "Criterion": "criteria",
+        "Phenomenon": "phenomenons",
+        "Cache": "caches",
+        "Route": "routes",
+        "Node": "nodes",
+        "Volume": "volumes"
+    },
+    "exec_paths": [
+        "/api/v1/namespaces/apps/pods/web-0/exec?stdout=true&stderr=true&stdin=false&tty=false&command=sh&command=-c&command=echo%20%22a%20b%22%20%26%26%20ls%20~%2Fx"
+    ]
+}

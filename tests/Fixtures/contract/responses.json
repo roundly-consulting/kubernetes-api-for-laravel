@@ -1,0 +1,829 @@
+{
+    "pages": {
+        "list": {
+            "body": "{\"kind\":\"PodList\",\"metadata\":{\"continue\":\"c2\",\"remainingItemCount\":7},\"items\":[{\"metadata\":{\"name\":\"a\",\"namespace\":\"apps\"}},{\"kind\":\"Pod\",\"apiVersion\":\"v1\",\"metadata\":{\"name\":\"b\",\"namespace\":\"prod\"}}]}",
+            "items": [
+                {
+                    "name": "a",
+                    "namespace": "apps",
+                    "kind": "Deployment",
+                    "apiVersion": "apps/v1",
+                    "exists": true
+                },
+                {
+                    "name": "b",
+                    "namespace": "prod",
+                    "kind": "Pod",
+                    "apiVersion": "v1",
+                    "exists": true
+                }
+            ],
+            "continue": "c2",
+            "remainingItemCount": 7,
+            "hasMore": true
+        },
+        "list_last_page": {
+            "body": "{\"metadata\":{\"continue\":\"\",\"remainingItemCount\":\"3\"},\"items\":[]}",
+            "items": [],
+            "continue": null,
+            "remainingItemCount": 3,
+            "hasMore": false
+        },
+        "list_without_items": {
+            "body": "{\"metadata\":{}}",
+            "items": [],
+            "continue": null,
+            "remainingItemCount": null,
+            "hasMore": false
+        },
+        "list_not_json": {
+            "body": "oops",
+            "items": [],
+            "continue": null,
+            "remainingItemCount": null,
+            "hasMore": false
+        },
+        "list_odd_items": {
+            "body": "{\"items\":[\"x\",{\"metadata\":{\"name\":\"c\"}}],\"metadata\":{\"remainingItemCount\":\"many\"}}",
+            "items": [
+                {
+                    "name": null,
+                    "namespace": "apps",
+                    "kind": "Deployment",
+                    "apiVersion": "apps/v1",
+                    "exists": true
+                },
+                {
+                    "name": "c",
+                    "namespace": "apps",
+                    "kind": "Deployment",
+                    "apiVersion": "apps/v1",
+                    "exists": true
+                }
+            ],
+            "continue": null,
+            "remainingItemCount": null,
+            "hasMore": false
+        }
+    },
+    "scales": {
+        "full": {
+            "payload": {
+                "metadata": {
+                    "name": "web",
+                    "namespace": "apps",
+                    "resourceVersion": "9"
+                },
+                "spec": {
+                    "replicas": 4
+                },
+                "status": {
+                    "replicas": 2,
+                    "selector": "app=web"
+                }
+            },
+            "scale": {
+                "name": "web",
+                "namespace": "apps",
+                "replicas": 4,
+                "currentReplicas": 2,
+                "selector": "app=web",
+                "resourceVersion": "9"
+            }
+        },
+        "strings": {
+            "payload": {
+                "metadata": {
+                    "name": "",
+                    "namespace": ""
+                },
+                "spec": {
+                    "replicas": "3"
+                },
+                "status": {
+                    "replicas": "x"
+                }
+            },
+            "scale": {
+                "name": "",
+                "namespace": null,
+                "replicas": 3,
+                "currentReplicas": 0,
+                "selector": null,
+                "resourceVersion": null
+            }
+        },
+        "empty": {
+            "payload": {},
+            "scale": {
+                "name": "",
+                "namespace": null,
+                "replicas": 0,
+                "currentReplicas": 0,
+                "selector": null,
+                "resourceVersion": null
+            }
+        },
+        "wrong_shapes": {
+            "payload": {
+                "metadata": "x",
+                "spec": [],
+                "status": null
+            },
+            "scale": {
+                "name": "",
+                "namespace": null,
+                "replicas": 0,
+                "currentReplicas": 0,
+                "selector": null,
+                "resourceVersion": null
+            }
+        }
+    },
+    "versions": {
+        "full": {
+            "body": "{\"major\":\"1\",\"minor\":\"34+\",\"gitVersion\":\"v1.34.2\",\"gitCommit\":\"abc\",\"gitTreeState\":\"clean\",\"buildDate\":\"2026-01-01T00:00:00Z\",\"goVersion\":\"go1.25\",\"compiler\":\"gc\",\"platform\":\"linux/amd64\"}",
+            "version": {
+                "major": "1",
+                "minor": "34+",
+                "gitVersion": "v1.34.2",
+                "gitCommit": "abc",
+                "gitTreeState": "clean",
+                "buildDate": "2026-01-01T00:00:00Z",
+                "goVersion": "go1.25",
+                "compiler": "gc",
+                "platform": "linux/amd64"
+            }
+        },
+        "scalars": {
+            "body": "{\"major\":1,\"minor\":2.5,\"gitVersion\":true,\"gitCommit\":null,\"platform\":[\"x\"]}",
+            "version": {
+                "major": "1",
+                "minor": "2.5",
+                "gitVersion": "1",
+                "gitCommit": "",
+                "gitTreeState": "",
+                "buildDate": "",
+                "goVersion": "",
+                "compiler": "",
+                "platform": ""
+            }
+        },
+        "empty": {
+            "body": "{}",
+            "version": {
+                "major": "",
+                "minor": "",
+                "gitVersion": "",
+                "gitCommit": "",
+                "gitTreeState": "",
+                "buildDate": "",
+                "goVersion": "",
+                "compiler": "",
+                "platform": ""
+            }
+        }
+    },
+    "git_versions": {
+        "v1.34.2": {
+            "major": "1",
+            "minor": "34",
+            "gitVersion": "v1.34.2",
+            "gitCommit": "",
+            "gitTreeState": "",
+            "buildDate": "",
+            "goVersion": "",
+            "compiler": "",
+            "platform": ""
+        },
+        "1.29": {
+            "major": "1",
+            "minor": "29",
+            "gitVersion": "1.29",
+            "gitCommit": "",
+            "gitTreeState": "",
+            "buildDate": "",
+            "goVersion": "",
+            "compiler": "",
+            "platform": ""
+        },
+        "v2": {
+            "major": "",
+            "minor": "",
+            "gitVersion": "v2",
+            "gitCommit": "",
+            "gitTreeState": "",
+            "buildDate": "",
+            "goVersion": "",
+            "compiler": "",
+            "platform": ""
+        },
+        "garbage": {
+            "major": "",
+            "minor": "",
+            "gitVersion": "garbage",
+            "gitCommit": "",
+            "gitTreeState": "",
+            "buildDate": "",
+            "goVersion": "",
+            "compiler": "",
+            "platform": ""
+        },
+        "": {
+            "major": "",
+            "minor": "",
+            "gitVersion": "",
+            "gitCommit": "",
+            "gitTreeState": "",
+            "buildDate": "",
+            "goVersion": "",
+            "compiler": "",
+            "platform": ""
+        }
+    },
+    "tokens": {
+        "full": {
+            "body": "{\"spec\":{\"audiences\":[\"vault\",3,\"api\"],\"boundObjectRef\":{\"kind\":\"Pod\",\"apiVersion\":\"v1\",\"name\":\"web-0\",\"uid\":\"u-1\",\"extra\":4}},\"status\":{\"token\":\"tok\",\"expirationTimestamp\":\"2026-01-02T04:04:05Z\"}}",
+            "result": {
+                "token": "tok",
+                "expiresAt": "2026-01-02T04:04:05.000000Z",
+                "audiences": [
+                    "vault",
+                    "api"
+                ],
+                "boundObjectRef": {
+                    "kind": "Pod",
+                    "apiVersion": "v1",
+                    "name": "web-0",
+                    "uid": "u-1"
+                },
+                "expiredNow": false,
+                "expiredLater": true
+            }
+        },
+        "offset": {
+            "body": "{\"status\":{\"token\":\"tok\",\"expirationTimestamp\":\"2026-01-02T06:04:05.123456+02:00\"}}",
+            "result": {
+                "token": "tok",
+                "expiresAt": "2026-01-02T04:04:05.123456Z",
+                "audiences": [],
+                "boundObjectRef": null,
+                "expiredNow": false,
+                "expiredLater": true
+            }
+        },
+        "lowercase": {
+            "body": "{\"status\":{\"token\":\"tok\",\"expirationTimestamp\":\"2026-01-02t04:04:05z\"}}",
+            "result": {
+                "token": "tok",
+                "expiresAt": "2026-01-02T04:04:05.000000Z",
+                "audiences": [],
+                "boundObjectRef": null,
+                "expiredNow": false,
+                "expiredLater": true
+            }
+        },
+        "no_token": {
+            "body": "{\"status\":{\"token\":\"\",\"expirationTimestamp\":\"2026-01-02T04:04:05Z\"}}",
+            "result": {
+                "error": "Malformed TokenRequest response from the Kubernetes API (HTTP 201)."
+            }
+        },
+        "bad_expiry": {
+            "body": "{\"status\":{\"token\":\"tok\",\"expirationTimestamp\":\"tomorrow\"}}",
+            "result": {
+                "error": "Malformed TokenRequest response from the Kubernetes API (HTTP 201)."
+            }
+        },
+        "no_status": {
+            "body": "{}",
+            "result": {
+                "error": "Malformed TokenRequest response from the Kubernetes API (HTTP 201)."
+            }
+        }
+    },
+    "watches": {
+        "events": {
+            "body": "{\"type\":\"ADDED\",\"object\":{\"metadata\":{\"name\":\"a\"}}}\n\n  \n{\"type\":\"MODIFIED\",\"object\":{\"kind\":\"Pod\",\"metadata\":{\"name\":\"b\"}}}\n{\"type\":\"DELETED\",\"object\":{\"metadata\":{\"name\":\"c\"}}}\n{\"object\":\"nope\"}\n{\"type\":\"BOOKMARK\",\"object\":{\"metadata\":{\"name\":\"d\"}}}\n{\"type\":\"ADDED\",\"object\":{\"metadata\":{\"name\":\"partial\"}}}",
+            "events": [
+                {
+                    "type": "ADDED",
+                    "name": "a",
+                    "kind": "Pod",
+                    "added": true,
+                    "modified": false,
+                    "deleted": false
+                },
+                {
+                    "type": "MODIFIED",
+                    "name": "b",
+                    "kind": "Pod",
+                    "added": false,
+                    "modified": true,
+                    "deleted": false
+                },
+                {
+                    "type": "DELETED",
+                    "name": "c",
+                    "kind": "Pod",
+                    "added": false,
+                    "modified": false,
+                    "deleted": true
+                },
+                {
+                    "type": "UNKNOWN",
+                    "name": null,
+                    "kind": "Pod",
+                    "added": false,
+                    "modified": false,
+                    "deleted": false
+                },
+                {
+                    "type": "BOOKMARK",
+                    "name": "d",
+                    "kind": "Pod",
+                    "added": false,
+                    "modified": false,
+                    "deleted": false
+                }
+            ]
+        },
+        "empty": {
+            "body": "",
+            "events": []
+        }
+    },
+    "stream_logs": {
+        "body": "line 1\nline 2\r\npartial",
+        "lines": [
+            "line 1",
+            "line 2\r",
+            "partial"
+        ]
+    },
+    "exec": {
+        "success": {
+            "messages": [
+                "0168656c6c6f20",
+                "01776f726c64",
+                "027761726e",
+                "037b226d65746164617461223a7b7d2c22737461747573223a2253756363657373227d"
+            ],
+            "stdout": "hello world",
+            "stderr": "warn",
+            "exitCode": 0,
+            "successful": true,
+            "completed": true
+        },
+        "exit_code": {
+            "messages": [
+                "016f7574",
+                "037b22737461747573223a224661696c757265222c22726561736f6e223a224e6f6e5a65726f45786974436f6465222c2264657461696c73223a7b22636175736573223a5b7b22726561736f6e223a2245786974436f6465222c226d657373616765223a223432227d5d7d7d"
+            ],
+            "stdout": "out",
+            "stderr": "",
+            "exitCode": 42,
+            "successful": false,
+            "completed": true
+        },
+        "failure_without_code": {
+            "messages": [
+                "037b22737461747573223a224661696c757265222c226d657373616765223a22626f6f6d227d"
+            ],
+            "stdout": "",
+            "stderr": "",
+            "exitCode": 1,
+            "successful": false,
+            "completed": true
+        },
+        "empty_status": {
+            "messages": [
+                "03"
+            ],
+            "stdout": "",
+            "stderr": "",
+            "exitCode": 0,
+            "successful": true,
+            "completed": true
+        },
+        "no_status": {
+            "messages": [
+                "017061727469616c",
+                "0069676e6f726564",
+                "0469676e6f726564",
+                ""
+            ],
+            "stdout": "partial",
+            "stderr": "",
+            "exitCode": null,
+            "successful": false,
+            "completed": false
+        },
+        "garbage_status": {
+            "messages": [
+                "036e6f74206a736f6e"
+            ],
+            "stdout": "",
+            "stderr": "",
+            "exitCode": 1,
+            "successful": false,
+            "completed": true
+        },
+        "split_status": {
+            "messages": [
+                "037b22737461747573223a",
+                "032253756363657373227d"
+            ],
+            "stdout": "",
+            "stderr": "",
+            "exitCode": 0,
+            "successful": true,
+            "completed": true
+        }
+    },
+    "frames": {
+        "short_binary": {
+            "buffer": "8203010203",
+            "frame": {
+                "fin": true,
+                "opcode": 2,
+                "payload": "010203",
+                "consumed": 5
+            }
+        },
+        "text_not_final": {
+            "buffer": "01026162",
+            "frame": {
+                "fin": false,
+                "opcode": 1,
+                "payload": "6162",
+                "consumed": 4
+            }
+        },
+        "masked": {
+            "buffer": "82850102030469676f686e",
+            "frame": {
+                "fin": true,
+                "opcode": 2,
+                "payload": "68656c6c6f",
+                "consumed": 11
+            }
+        },
+        "length_126": {
+            "buffer": {
+                "prefix": "827e010061616161616161616161616161616161",
+                "length": 260
+            },
+            "frame": {
+                "fin": true,
+                "opcode": 2,
+                "payload": {
+                    "length": 256,
+                    "sha1": "9c78512ad150c8b5d8918395ad0e5169397d2b62"
+                },
+                "consumed": 260
+            }
+        },
+        "length_127": {
+            "buffer": {
+                "prefix": "827f000000000001000062626262626262626262",
+                "length": 65546
+            },
+            "frame": {
+                "fin": true,
+                "opcode": 2,
+                "payload": {
+                    "length": 65536,
+                    "sha1": "e78eba20484b98cc7dc67abef8c8d3904b7ea3c8"
+                },
+                "consumed": 65546
+            }
+        },
+        "incomplete_header": {
+            "buffer": "82",
+            "frame": null
+        },
+        "incomplete_extended": {
+            "buffer": "827e01",
+            "frame": null
+        },
+        "incomplete_payload": {
+            "buffer": "8205616263",
+            "frame": null
+        },
+        "incomplete_mask": {
+            "buffer": "828501",
+            "frame": null
+        },
+        "close": {
+            "buffer": "88020000",
+            "frame": {
+                "fin": true,
+                "opcode": 8,
+                "payload": "0000",
+                "consumed": 4
+            }
+        },
+        "ping": {
+            "buffer": "8900",
+            "frame": {
+                "fin": true,
+                "opcode": 9,
+                "payload": "",
+                "consumed": 2
+            }
+        },
+        "trailing": {
+            "buffer": "8201618200",
+            "frame": {
+                "fin": true,
+                "opcode": 2,
+                "payload": "61",
+                "consumed": 3
+            }
+        }
+    },
+    "frame_headers": {
+        "0": {
+            "header": "8280",
+            "total": 6
+        },
+        "1": {
+            "header": "8281",
+            "total": 7
+        },
+        "125": {
+            "header": "82fd",
+            "total": 131
+        },
+        "126": {
+            "header": "82fe007e",
+            "total": 134
+        },
+        "65535": {
+            "header": "82feffff",
+            "total": 65543
+        },
+        "65536": {
+            "header": "82ff0000000000010000",
+            "total": 65550
+        },
+        "pong": {
+            "header": "8a82",
+            "total": 8
+        }
+    },
+    "getters": {
+        "pod": {
+            "containers": [
+                {
+                    "image": "nginx:1",
+                    "name": "app",
+                    "ready": true
+                }
+            ],
+            "initContainers": 1,
+            "volumes": [
+                "{\"emptyDir\":{},\"name\":\"data\"}"
+            ],
+            "imagePullSecrets": [
+                {
+                    "name": "regcred"
+                }
+            ],
+            "statuses": [
+                {
+                    "name": "app",
+                    "state": "running",
+                    "startedAt": "2026-01-01T10:00:00Z",
+                    "stateReason": null,
+                    "ready": true,
+                    "started": true,
+                    "restarts": 2
+                },
+                {
+                    "name": "side",
+                    "state": "terminated",
+                    "startedAt": "2026-01-01T08:00:00Z",
+                    "stateReason": "Completed",
+                    "ready": false,
+                    "started": false,
+                    "restarts": 0
+                },
+                {
+                    "name": "wait",
+                    "state": "waiting",
+                    "startedAt": null,
+                    "stateReason": "CrashLoopBackOff",
+                    "ready": false,
+                    "started": false,
+                    "restarts": 0
+                },
+                {
+                    "name": "none",
+                    "state": "unknown",
+                    "startedAt": null,
+                    "stateReason": null,
+                    "ready": false,
+                    "started": false,
+                    "restarts": 0
+                }
+            ],
+            "initStatuses": 1,
+            "containerStatus": "side",
+            "missingStatus": null,
+            "initContainerStatus": "terminated",
+            "containersReady": false,
+            "initContainersReady": true,
+            "qos": "Guaranteed",
+            "qosDefault": "BestEffort",
+            "statusMessage": "ok",
+            "running": true,
+            "successful": false,
+            "failed": false,
+            "phase": "Running",
+            "phaseDefault": "Pending",
+            "labels": {
+                "app": "web"
+            },
+            "label": "web",
+            "labelDefault": "none",
+            "annotation": "b",
+            "containerReady": true
+        },
+        "job": {
+            "active": 1,
+            "failed": 2,
+            "succeeded": 3,
+            "start": "2026-01-01T10:00:00Z",
+            "completion": "2026-01-01T10:02:05Z",
+            "duration": 125,
+            "message": "done",
+            "completed": true,
+            "runningDuration": 61445,
+            "runningCompleted": false,
+            "podsSelectors": {
+                "job-name": "migrate"
+            },
+            "ttl": null
+        },
+        "cronJob": {
+            "schedule": "* * * * *",
+            "suspended": false,
+            "policy": "Allow",
+            "successfulLimit": 3,
+            "failedLimit": 1,
+            "lastSchedule": "2026-01-01T10:00:00Z",
+            "lastSuccessful": "2026-01-01T09:00:00Z"
+        },
+        "event": {
+            "reason": "BackOff",
+            "message": "Back-off",
+            "type": "Warning",
+            "count": 5,
+            "involvedObject": {
+                "kind": "Pod",
+                "name": "web-0"
+            },
+            "warning": true,
+            "normal": false,
+            "first": "2026-01-01T10:00:00Z",
+            "last": "2026-01-01T11:00:00Z"
+        },
+        "endpoints": {
+            "subsets": 2,
+            "subset": {
+                "addresses": [
+                    {
+                        "ip": "10.0.0.3"
+                    }
+                ]
+            },
+            "missingSubset": [],
+            "readyAddresses": [
+                "10.0.0.1",
+                "10.0.0.2",
+                "10.0.0.3"
+            ],
+            "ports": [
+                80
+            ]
+        },
+        "deployment": {
+            "replicas": 3,
+            "replicasDefault": 1,
+            "strategy": {
+                "type": "Recreate"
+            },
+            "conditions": [
+                {
+                    "type": "Available",
+                    "status": "True"
+                }
+            ],
+            "minReadySeconds": 0,
+            "podsSelectors": {
+                "app": "web"
+            },
+            "template": "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"labels\":{\"app\":\"web\"}},\"spec\":{\"containers\":[{\"name\":\"app\"}]}}",
+            "available": 2,
+            "ready": 1,
+            "desired": 3,
+            "unavailable": 1
+        },
+        "secret": {
+            "data": {
+                "tls.crt": "CERT",
+                "plain": "not base64!",
+                "0": "zero"
+            },
+            "one": "CERT",
+            "missing": "default",
+            "type": "kubernetes.io/tls"
+        },
+        "persistentVolume": {
+            "source": {
+                "nfs": {
+                    "server": "x"
+                }
+            },
+            "nfs": {
+                "server": "x"
+            },
+            "noSource": null,
+            "capacity": "5Gi",
+            "accessModes": [
+                "ReadWriteOnce"
+            ],
+            "storageClass": "nfs",
+            "mountOptions": [
+                "ro"
+            ],
+            "bound": true,
+            "available": false
+        },
+        "service": {
+            "clusterDns": "web.prod.svc.cluster.local",
+            "type": "ClusterIP",
+            "trafficPolicy": "Cluster",
+            "ports": [
+                {
+                    "port": 80,
+                    "targetPort": "http"
+                }
+            ]
+        },
+        "namespace": {
+            "active": true,
+            "terminating": true
+        },
+        "node": {
+            "info": {
+                "kubeletVersion": "v1.34.0"
+            }
+        },
+        "hpa": {
+            "current": 2,
+            "min": 1
+        },
+        "traefik": {
+            "routes": [
+                {
+                    "match": "Host(`a`)",
+                    "services": [
+                        {
+                            "name": "web",
+                            "port": 80
+                        }
+                    ]
+                }
+            ],
+            "insecure": false
+        },
+        "probe": {
+            "default": {
+                "failureThreshold": 1,
+                "successThreshold": 1
+            },
+            "command": [
+                "true"
+            ],
+            "http": {
+                "path": "/healthz",
+                "port": 8080,
+                "scheme": "HTTP"
+            },
+            "tcp": {
+                "port": 5432
+            }
+        },
+        "dirty": {
+            "clean": false,
+            "dirty": true,
+            "original": "a",
+            "discarded": "a",
+            "synced": false,
+            "toArrayKeepsClean": true
+        }
+    }
+}
