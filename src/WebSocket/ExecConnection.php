@@ -24,11 +24,14 @@ final class ExecConnection
     /**
      * @param  int  $connectTimeout  seconds allowed to connect and complete the upgrade
      * @param  int  $idleTimeout  seconds of silence after which reading stops (0 = none)
+     * @param  int|float|null  $socketTimeout  seconds allowed to open the connection (TCP and
+     *                                         TLS), `client.options.connect_timeout`; null = `$connectTimeout`
      */
     public function __construct(
         private readonly Cluster $cluster,
         private readonly int $connectTimeout = 30,
         private readonly int $idleTimeout = 0,
+        private readonly int|float|null $socketTimeout = null,
     ) {}
 
     /**
@@ -97,7 +100,7 @@ final class ExecConnection
             "{$transport}://{$host}:{$port}",
             $errno,
             $errstr,
-            $this->connectTimeout,
+            (float) ($this->socketTimeout ?? $this->connectTimeout),
             STREAM_CLIENT_CONNECT,
             stream_context_create($contextOptions),
         );

@@ -18,6 +18,8 @@ All notable changes to `kubernetes-api-for-laravel` are documented in this file.
 - Exec output is bounded in total (256 MiB across stdout, stderr and the status; `new
   ExecStreamParser(limit:)`): past it `WebSocketException::outputTooLarge` is thrown instead of
   memory running out.
+- `exec()` honours `client.options.connect_timeout` for opening its socket (TCP and TLS); it waited
+  up to 30 seconds whatever was set. `exec()` still connects directly, without `client.options.proxy`.
 
 ## 2.0.0 - 2026-11-07
 

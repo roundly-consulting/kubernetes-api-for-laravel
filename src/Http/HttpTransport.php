@@ -81,7 +81,7 @@ final class HttpTransport implements Transport
 
     public function exec(Cluster $cluster, string $path): ExecResult
     {
-        return (new ExecConnection($cluster, idleTimeout: self::streamTimeout()))->send($path);
+        return (new ExecConnection($cluster, idleTimeout: self::streamTimeout(), socketTimeout: self::execConnectTimeout()))->send($path);
     }
 
     /**
@@ -194,6 +194,30 @@ final class HttpTransport implements Transport
 
         if ((is_int($value) || (is_float($value) && is_finite($value))) && $value >= 0) {
             return $value;
+        }
+
+        throw ClusterConfigurationException::invalidSetting($key, 'a number of seconds (0 or more)', $value);
+    }
+
+    /**
+     * `client.options.connect_timeout` for `exec()`'s socket, read like `timeout`: null when
+     * not set or 0 (Guzzle's "wait indefinitely"), so exec keeps its own 30 second bound.
+     */
+    private static function execConnectTimeout(): int|float|null
+    {
+        $key = 'kubernetes.client.options.connect_timeout';
+        $value = config($key);
+
+        if (! ConfigValue::isSet($value)) {
+            return null;
+        }
+
+        if (is_string($value) && preg_match('/^\s*\d+(\.\d+)?\s*$/', $value) === 1) {
+            $value = str_contains($value, '.') ? (float) $value : (int) $value;
+        }
+
+        if ((is_int($value) || (is_float($value) && is_finite($value))) && $value >= 0) {
+            return $value > 0 ? $value : null;
         }
 
         throw ClusterConfigurationException::invalidSetting($key, 'a number of seconds (0 or more)', $value);

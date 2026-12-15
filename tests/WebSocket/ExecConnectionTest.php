@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use RoundlyConsulting\KubernetesApi\Exceptions\ClusterConfigurationException;
 use RoundlyConsulting\KubernetesApi\Exceptions\WebSocketException;
 use RoundlyConsulting\KubernetesApi\Facades\Kubernetes;
 use RoundlyConsulting\KubernetesApi\Tests\Fixtures\LocalServer;
@@ -156,4 +157,36 @@ it('verifies TLS against an IPv6 cluster URL', function (): void {
     }
 
     expect($result->stdout)->toBe("hi\n")->and($result->exitCode)->toBe(0);
+});
+
+it('gives up connecting after client.options.connect_timeout', function (): void {
+    // Accepts the TCP connection (the backlog) and never answers the TLS handshake.
+    $silent = stream_socket_server('tcp://127.0.0.1:0');
+    expect($silent)->not->toBeFalse();
+    $port = (int) substr((string) strrchr((string) stream_socket_get_name($silent, false), ':'), 1);
+    config()->set('kubernetes.client.options.connect_timeout', 1);
+    $started = microtime(true);
+
+    try {
+        Kubernetes::url("https://127.0.0.1:{$port}")->pods()->setName('api')->exec(['ls']);
+        $this->fail('exec should have given up');
+    } catch (WebSocketException $exception) {
+        expect($exception->getMessage())->toContain('Unable to connect to 127.0.0.1');
+    } finally {
+        fclose($silent);
+    }
+
+    expect(microtime(true) - $started)->toBeLessThan(5.0);
+});
+
+it('refuses a client.options.connect_timeout that is not a number of seconds', function (): void {
+    config()->set('kubernetes.client.options.connect_timeout', 'five');
+
+    ($this->pod)()->exec(['ok']);
+})->throws(ClusterConfigurationException::class, 'kubernetes.client.options.connect_timeout');
+
+it('keeps its own bound for a zero client.options.connect_timeout', function (): void {
+    config()->set('kubernetes.client.options.connect_timeout', '0');
+
+    expect(($this->pod)()->exec(['ok'])->stdout)->toBe("hi\n");
 });
