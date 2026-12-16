@@ -6,6 +6,8 @@ All notable changes to `kubernetes-api-for-laravel` are documented in this file.
 
 ## Unreleased
 
+## 2.0.1 - 2026-12-16
+
 ### Fixed
 
 - `IntegrationGuard` accepts a bracketed IPv6 loopback apiserver (`https://[::1]:6443`).
